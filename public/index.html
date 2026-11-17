@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PDF Visual Studio &amp; Color Inverter</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-layout">
+    <!-- Navbar -->
+    <header class="navbar">
+      <div class="navbar-brand">
+        <div class="brand-logo">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <polyline points="14 2 14 8 20 8"></polyline>
+            <circle cx="12" cy="14" r="3"></circle>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-title">PDF Visual Studio</span>
+          <span class="brand-sub">Notes Studio &amp; Color Inverter</span>
+        </div>
+      </div>
+
+      <div class="navbar-actions">
+        <button id="btnTrySampleNav" class="btn btn-secondary btn-sm">
+          <span class="spark-icon">⚡</span> Sample PDF
+        </button>
+        <span class="server-status">
+          <span class="status-indicator"></span> Online (Port 3000)
+        </span>
+      </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="main-content">
+
+      <!-- Home Section / Feature Showcase -->
+      <section id="homeSection" class="home-section">
+        <div class="home-hero">
+          <div class="home-hero-badge">⚡ ALL-IN-ONE PDF TOOLS</div>
+          <h2>Visual PDF Inspector &amp; Color Studio</h2>
+          <p>Select a tool below to process slides, crop unwanted margins, or invert colors for comfortable dark mode reading and ink-saving printouts.</p>
+        </div>
+
+        <div class="features-grid">
+          <!-- Feature Card 1: 2-Column Word Notes -->
+          <div class="feature-card feature-primary" id="cardNotesFeature" title="Click to open this tool and add PDF files">
+            <div class="feature-header-row">
+              <div class="feature-icon-wrap">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                  <polyline points="14 2 14 8 20 8"></polyline>
+                  <line x1="16" y1="13" x2="8" y2="13"></line>
+                  <line x1="16" y1="17" x2="8" y2="17"></line>
+                </svg>
+              </div>
+              <div class="feature-title-block">
+                <h3>2-Column PDF Notes to Word (.docx)</h3>
+                <span class="feature-sub">Cuts paper consumption by 60%+</span>
+              </div>
+            </div>
+
+            <div class="feature-body">
+              <p>Turn slides and lecture PDFs into compact, print-ready 2-column Word notes. Auto-crops margins to 3px, eliminates redundant pages, and fits screenshots edge-to-edge.</p>
+            </div>
+
+            <div class="feature-footer">
+              <button type="button" class="btn btn-primary btn-feature-launch" id="btnLaunchNotesTool">
+                <span>➕ Add PDF &amp; Create Notes</span>
+                <span class="arrow-icon">→</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Feature Card 2: PDF Color Inverter -->
+          <div class="feature-card feature-inverter" id="cardInverterFeature" title="Click to open PDF Color Inverter">
+            <div class="feature-header-row">
+              <div class="feature-icon-wrap icon-cyan">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                </svg>
+              </div>
+              <div class="feature-title-block">
+                <h3>PDF Color Inverter &amp; Dark Mode</h3>
+                <span class="feature-sub">Night reading, OLED black &amp; toner saving</span>
+              </div>
+            </div>
+
+            <div class="feature-body">
+              <p>Transform bright PDF pages into eye-friendly dark mode, OLED deep black, or invert dark slides to clean white paper with inverted text and edge-to-edge PDF export.</p>
+            </div>
+
+            <div class="feature-footer">
+              <button type="button" class="btn btn-cyan btn-feature-launch" id="btnLaunchInverterTool">
+                <span>🌓 Invert PDF Colors</span>
+                <span class="arrow-icon">→</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section: 2-Column Notes Upload -->
+      <section id="uploadSection" class="upload-section" style="display: none;">
+        <div class="upload-section-nav">
+          <button type="button" class="btn-back-home" id="btnBackToHome" title="Back to tools home">
+            ← Back to Tools
+          </button>
+          <span class="upload-feature-pill">Tool: 2-Column Word Notes Generator</span>
+        </div>
+
+        <div class="upload-card">
+          <!-- Drop Zone -->
+          <div class="drop-zone" id="dropZone">
+            <input type="file" id="fileInput" accept=".pdf" class="file-input" multiple />
+            <div class="drop-zone-prompt">
+              <div class="cloud-icon">
+                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                  <polyline points="17 8 12 3 7 8"></polyline>
+                  <line x1="12" y1="3" x2="12" y2="15"></line>
+                </svg>
+              </div>
+              <div class="drop-zone-text">
+                <span>Drop PDF files here or <span class="highlight-link">browse</span></span>
+                <span class="drop-specs">Multiple files supported &middot; Up to 50MB each</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- File Queue -->
+          <div class="file-queue-wrap" id="fileQueueWrap" style="display:none;">
+            <div class="file-queue-header">
+              <span class="file-queue-title">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>
+                Files to Process
+                <span class="fq-count" id="fqCount">0</span>
+              </span>
+              <span class="file-queue-hint">⠿ Drag rows to reorder</span>
+            </div>
+            <div class="file-queue-list" id="fileQueueList">
+              <!-- Injected by JS -->
+            </div>
+          </div>
+
+          <!-- Invert & Crop Options for 2-Column Notes -->
+          <div class="notes-options-panel" id="notesOptionsPanel">
+            <div class="notes-opt-header">
+              <span class="notes-opt-title">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <path d="M12 2a10 10 0 0 1 10 10 10 10 0 0 1-10 10"></path>
+                </svg>
+                Processing Options
+              </span>
+              <span class="notes-opt-tag">Saves Paper &amp; Toner</span>
+            </div>
+
+            <div class="notes-opt-grid">
+              <!-- Option 1: Invert Colors -->
+              <label class="notes-opt-card active" id="optCardInvert">
+                <input type="checkbox" id="chkNotesInvertColors" class="notes-opt-checkbox" checked>
+                <div class="notes-opt-body">
+                  <div class="notes-opt-label-row">
+                    <span class="notes-opt-name">🎨 Invert Colors (Dark to White Paper)</span>
+                    <span class="badge-ink-saver">Ink Saver</span>
+                  </div>
+                  <span class="notes-opt-desc">Converts dark lecture slides into clean white pages with crisp dark text. Saves up to 80% printer toner.</span>
+                </div>
+              </label>
+
+              <!-- Option 2: Smart Crop -->
+              <label class="notes-opt-card active" id="optCardCrop">
+                <input type="checkbox" id="chkNotesSmartCrop" class="notes-opt-checkbox" checked>
+                <div class="notes-opt-body">
+                  <div class="notes-opt-label-row">
+                    <span class="notes-opt-name">✂️ Smart Content Crop</span>
+                    <span class="badge-paper-saver">Paper Saver</span>
+                  </div>
+                  <span class="notes-opt-desc">Auto-detects content borders, rejects peripheral slide headers, and trims margins to 3px so screenshots fit edge-to-edge into columns.</span>
+                </div>
+              </label>
+            </div>
+
+            <!-- Invert Mode Sub-Selector (shown when Invert Colors is checked) -->
+            <div class="notes-invert-modes-row" id="notesInvertModesRow">
+              <span class="notes-sub-label">Inversion Algorithm:</span>
+              <div class="notes-mode-pills" id="notesModePills">
+                <button type="button" class="mode-pill active" data-mode="print-saver">🖨️ Print Saver (Dark to White)</button>
+                <button type="button" class="mode-pill" data-mode="smart-dark">🌙 Smart Dark</button>
+                <button type="button" class="mode-pill" data-mode="true-negative">🔄 True Negative</button>
+                <button type="button" class="mode-pill" data-mode="grayscale-invert">📄 Grayscale Invert</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bottom Bar -->
+          <div class="form-bottom-bar">
+            <div style="display:flex;gap:8px;align-items:center;">
+              <button type="button" id="btnQuickSample" class="btn btn-secondary btn-sm">
+                ⚡ Sample PDF
+              </button>
+              <label class="btn btn-secondary btn-sm" id="btnAddMore" style="display:none; cursor:pointer;">
+                + Add More Files
+                <input type="file" id="fileInputMore" accept=".pdf" multiple style="display:none;">
+              </label>
+            </div>
+            <button type="button" id="btnSubmit" class="btn btn-primary btn-lg" disabled>
+              <span id="btnSubmitText">⚡ Invert &amp; Crop into Studio</span>
+              <span class="arrow-icon">→</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section: Loading Screen with Animated Live Progress -->
+      <section id="loadingSection" class="loading-section" style="display: none;">
+        <div class="loading-card">
+          <!-- Animated Radar / Pulse Ring -->
+          <div class="loading-animation-wrap">
+            <div class="loading-pulse-ring ring-1"></div>
+            <div class="loading-pulse-ring ring-2"></div>
+            <div class="loading-icon-center" id="loadingIconCenter">
+              <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+              </svg>
+            </div>
+          </div>
+
+          <h3 id="loadingTitle" class="loading-title">Inverting PDF Colors</h3>
+          <p id="loadingSubtitle" class="loading-subtitle">Applying PRINT SAVER color algorithm and generating converted PDF...</p>
+
+          <!-- Dynamic Live Progress Bar -->
+          <div class="loading-bar-wrap">
+            <div class="loading-bar-meta">
+              <span id="loadingStepStatus" class="loading-step-status">Processing pages...</span>
+              <span id="loadingPercentText" class="loading-percent-text">15%</span>
+            </div>
+            <div class="loading-progress-track">
+              <div id="loadingProgressFill" class="loading-progress-fill" style="width: 15%;"></div>
+            </div>
+          </div>
+
+          <!-- Step Progression Badges -->
+          <div class="loading-steps-row" id="loadingStepsRow">
+            <div class="step-badge active" id="stepBadge1">
+              <span class="step-dot"></span>
+              <span class="step-label">1. Upload</span>
+            </div>
+            <div class="step-badge" id="stepBadge2">
+              <span class="step-dot"></span>
+              <span class="step-label">2. Color Invert</span>
+            </div>
+            <div class="step-badge" id="stepBadge3">
+              <span class="step-dot"></span>
+              <span class="step-label">3. Generate PDF</span>
+            </div>
+            <div class="step-badge" id="stepBadge4">
+              <span class="step-dot"></span>
+              <span class="step-label">4. Studio Ready</span>
+            </div>
+          </div>
+
+          <!-- Footer Meta & Elapsed Time -->
+          <div class="loading-footer-meta">
+            <span id="loadingElapsedTimer" class="loading-elapsed-timer">⏱️ 0.0s elapsed</span>
+            <span class="loading-hint-text">High-res rendering · Clean white backgrounds · Zero leak</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section: 2-Column Notes Studio -->
+      <section id="studioSection" class="studio-section" style="display: none;">
+        <!-- Top Sticky Action Header -->
+        <div class="studio-header">
+          <div class="studio-header-left">
+            <div class="doc-badge">PDF DOCUMENT</div>
+            <div class="doc-meta">
+              <span class="doc-title" id="docTitle">Document Name</span>
+              <span class="doc-stats" id="docStatsPill">0 Pages Remaining</span>
+            </div>
+          </div>
+
+          <div class="studio-actions">
+            <button id="btnProcessDocx" class="btn btn-process-highlight" title="Export as 2-column Word document table to print notes compactly">
+              ⚡ Process (.docx)
+            </button>
+            <button id="btnToggleInvertStudio" class="btn btn-secondary btn-sm" title="Toggle between Inverted print-saver colors and original slide colors">
+              🎨 Invert Colors
+            </button>
+            <button id="btnToggleAllFullView" class="btn btn-secondary btn-sm" title="Toggle between Full Page and Cropped View for all pages">
+              👁️ View Full Pages
+            </button>
+            <button id="btnRemoveRedundant" class="btn btn-secondary btn-sm" title="Automatically delete repeated slides where no new ink was added">
+              🧹 Remove Redundant
+            </button>
+            <button id="btnRecoverBanner" class="btn btn-secondary btn-sm" style="display: none;" title="Recover all deleted pages">
+              ↶ Recover (<span id="bannerRecoverCount">0</span>)
+            </button>
+            <button id="btnDownloadAll" class="btn btn-secondary btn-sm">
+              📦 Download All PNGs
+            </button>
+            <button id="btnResetAllCrops" class="btn btn-secondary btn-sm">
+              🔄 Reset Crops
+            </button>
+            <button id="btnNewUpload" class="btn btn-secondary btn-sm">
+              ➕ New Upload
+            </button>
+          </div>
+        </div>
+
+        <!-- Studio Layout: Main Scroll Column + Sticky Pages Sidebar -->
+        <div class="studio-content-layout">
+          <div class="pages-column-container" id="pagesColumnContainer">
+            <!-- Dynamically generated page cards -->
+          </div>
+
+          <aside class="pages-sidebar" id="pagesSidebar">
+            <div class="sidebar-header">
+              <div class="sidebar-title">
+                <span>📑 Pages</span>
+                <span class="sidebar-count" id="sidebarPageCount">0</span>
+              </div>
+            </div>
+            <div class="sidebar-pages-list" id="sidebarPagesList">
+              <!-- Dynamically populated -->
+            </div>
+
+            <!-- Deleted Pages Recovery Panel -->
+            <div class="sidebar-deleted-wrap" id="sidebarDeletedWrap" style="display: none;">
+              <div class="sidebar-deleted-header">
+                <span class="sidebar-deleted-title">🗑️ Deleted (<span id="sidebarDeletedCount">0</span>)</span>
+                <button type="button" class="btn-sidebar-recover-all" id="btnSidebarRecoverAll" title="Recover all deleted pages">↶ Recover All</button>
+              </div>
+              <div class="sidebar-deleted-list" id="sidebarDeletedList">
+                <!-- Dynamically populated deleted pages with Recover button -->
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- PDF Color Inverter: Upload & Mode Picker Section -->
+      <section id="inverterUploadSection" class="upload-section" style="display: none;">
+        <div class="upload-section-nav">
+          <button type="button" class="btn-back-home" id="btnInverterBackToHome" title="Back to tools home">
+            ← Back to Tools
+          </button>
+          <span class="upload-feature-pill pill-cyan">Tool: PDF Color Inverter &amp; Dark Mode</span>
+        </div>
+
+        <div class="upload-card inverter-upload-card">
+          <!-- Drop Zone -->
+          <div class="drop-zone inverter-drop-zone" id="inverterDropZone">
+            <input type="file" id="inverterFileInput" accept=".pdf" class="file-input" multiple />
+            <div class="drop-zone-prompt">
+              <div class="cloud-icon icon-cyan">
+                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                </svg>
+              </div>
+              <div class="drop-zone-text">
+                <span>Drop PDF files here or <span class="highlight-link link-cyan">browse</span></span>
+                <span class="drop-specs">Multiple files supported &middot; Drag rows to reorder &middot; Up to 50MB each</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Inverter Multi-File Queue -->
+          <div class="file-queue-wrap" id="inverterFileQueueWrap" style="display:none;">
+            <div class="file-queue-header">
+              <span class="file-queue-title">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>
+                PDFs to Invert
+                <span class="fq-count" id="inverterFqCount">0</span>
+              </span>
+              <span class="file-queue-hint">⠿ Drag rows to reorder</span>
+            </div>
+            <div class="file-queue-list" id="inverterFileQueueList">
+              <!-- Dynamically populated files -->
+            </div>
+          </div>
+
+          <!-- Bottom Action Bar -->
+          <div class="form-bottom-bar inverter-bottom-bar">
+            <div style="display:flex;gap:8px;align-items:center;">
+              <button type="button" id="btnInverterSample" class="btn btn-secondary btn-sm">
+                ⚡ Try Sample PDF
+              </button>
+              <label class="btn btn-secondary btn-sm" id="btnAddMoreInverter" style="display:none; cursor:pointer;">
+                + Add More PDFs
+                <input type="file" id="inverterFileInputMore" accept=".pdf" multiple style="display:none;">
+              </label>
+            </div>
+            <button type="button" id="btnRunInvert" class="btn btn-cyan btn-lg" disabled>
+              <span>🌓 Invert PDF Colors</span>
+              <span class="arrow-icon">→</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- PDF Color Inverter: Studio & Comparison Section -->
+      <section id="inverterStudioSection" class="studio-section" style="display: none;">
+        <!-- Sticky Action Header -->
+        <div class="studio-header">
+          <div class="studio-header-left">
+            <div class="doc-badge badge-cyan">INVERTED PDF</div>
+            <div class="doc-meta">
+              <span class="doc-title" id="invDocTitle">document-inverted.pdf</span>
+              <span class="doc-stats" id="invDocStats">2 Pages</span>
+            </div>
+          </div>
+
+          <!-- Inverter Center Preset Switcher -->
+          <div class="inverter-header-center">
+            <label class="inv-mode-select-label" for="selectInvertModeInline">Mode:</label>
+            <select id="selectInvertModeInline" class="inv-mode-select">
+              <option value="smart-dark" selected>🌙 Smart Dark Mode</option>
+              <option value="true-negative">🔄 True Negative (Exact)</option>
+              <option value="oled-dark">⚡ OLED Pitch Black</option>
+              <option value="print-saver">🖨️ Print Saver (Dark to White)</option>
+              <option value="warm-sepia">☕ Warm Amber / Sepia</option>
+              <option value="grayscale-invert">📄 Grayscale Invert</option>
+            </select>
+          </div>
+
+          <!-- Sticky Actions -->
+          <div class="studio-actions">
+            <a id="btnDownloadInvertedPdf" class="btn btn-cyan btn-pulse" href="#" download="inverted.pdf">
+              <span>📥 Download Inverted PDF</span>
+            </a>
+            <button id="btnInvertNewUpload" class="btn btn-secondary btn-sm">
+              ➕ Invert Another
+            </button>
+          </div>
+        </div>
+
+        <!-- Inverter Viewport & Comparison Stage -->
+        <div class="inverter-studio-layout">
+          <div class="inverter-main-viewport">
+            <!-- View Mode Switcher & Page Navigation Toolbar -->
+            <div class="inverter-toolbar">
+              <div class="inv-view-tabs">
+                <button type="button" class="inv-tab active" id="btnTabSplit" title="Drag slider to compare Before &amp; After">
+                  ↔️ Split Slider
+                </button>
+                <button type="button" class="inv-tab" id="btnTabSide" title="View original and inverted side-by-side">
+                  🔲 Side by Side
+                </button>
+                <button type="button" class="inv-tab" id="btnTabInverted" title="View inverted result only">
+                  🌙 Inverted
+                </button>
+                <button type="button" class="inv-tab" id="btnTabOriginal" title="View original document only">
+                  ☀️ Original
+                </button>
+              </div>
+
+              <!-- Page Controls -->
+              <div class="inv-page-controls">
+                <button type="button" class="btn-icon" id="btnInvPrevPage" title="Previous page">◀</button>
+                <span class="inv-page-indicator">
+                  Page <strong id="invCurrentPageNum">1</strong> of <strong id="invTotalPagesNum">1</strong>
+                </span>
+                <button type="button" class="btn-icon" id="btnInvNextPage" title="Next page">▶</button>
+                <button type="button" class="btn btn-secondary btn-sm" id="btnDownloadInvPagePng" title="Download this page as PNG image">
+                  🖼️ Download Page PNG
+                </button>
+              </div>
+            </div>
+
+            <!-- Main Stage Canvas / Image Display -->
+            <div class="inv-stage-container" id="invStageContainer">
+              <!-- 1. Split Slider View Container (Default) -->
+              <div class="inv-split-container" id="invSplitContainer">
+                <img id="invSplitOriginalImg" class="inv-split-img inv-orig" src="" alt="Original Page" />
+                <div class="inv-split-clipped" id="invSplitClipped">
+                  <img id="invSplitInvertedImg" class="inv-split-img inv-mod" src="" alt="Inverted Page" />
+                </div>
+                <div class="inv-split-divider" id="invSplitDivider">
+                  <div class="inv-split-handle">
+                    <span class="handle-arrows">◂ ▸</span>
+                  </div>
+                </div>
+                <div class="inv-split-labels">
+                  <span class="inv-label-tag inv-label-orig">Original</span>
+                  <span class="inv-label-tag inv-label-mod" id="invLabelModText">Inverted</span>
+                </div>
+              </div>
+
+              <!-- 2. Side-by-Side View Container -->
+              <div class="inv-side-container" id="invSideContainer" style="display: none;">
+                <div class="inv-side-panel">
+                  <div class="inv-panel-header">☀️ Original Page</div>
+                  <div class="inv-panel-body">
+                    <img id="invSideOriginalImg" src="" alt="Original Page" />
+                  </div>
+                </div>
+                <div class="inv-side-panel">
+                  <div class="inv-panel-header">🌙 Inverted Page</div>
+                  <div class="inv-panel-body">
+                    <img id="invSideInvertedImg" src="" alt="Inverted Page" />
+                  </div>
+                </div>
+              </div>
+
+              <!-- 3. Single View Container (Inverted or Original) -->
+              <div class="inv-single-container" id="invSingleContainer" style="display: none;">
+                <img id="invSingleImg" src="" alt="Page View" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Sidebar: Page Thumbnails Gallery -->
+          <aside class="inverter-sidebar">
+            <div class="sidebar-header">
+              <div class="sidebar-title">
+                <span>📑 Pages Gallery</span>
+                <span class="sidebar-count" id="invSidebarPageCount">0</span>
+              </div>
+            </div>
+            <div class="inverter-thumbs-list" id="invThumbsList">
+              <!-- Dynamically populated page cards -->
+            </div>
+          </aside>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Lightbox Zoom Modal -->
+    <div id="lightboxModal" class="lightbox-modal">
+      <span class="lightbox-close" id="lightboxClose">&times;</span>
+      <div class="lightbox-inner">
+        <img id="lightboxImg" src="" alt="Enlarged Screenshot" />
+        <div id="lightboxCaption" class="lightbox-caption"></div>
+      </div>
+    </div>
+
+    <!-- Floating Undo Toast for Recovering Deleted Pages -->
+    <div id="undoToast" class="undo-toast" style="display: none;">
+      <span class="undo-toast-icon">🗑️</span>
+      <span class="undo-toast-msg" id="undoToastMsg">Page deleted</span>
+      <button type="button" class="btn-undo-action" id="btnUndoToast">↶ Recover Page</button>
+      <button type="button" class="btn-close-toast" id="btnCloseToast" title="Dismiss">&times;</button>
+    </div>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+      <p>PDF Visual Studio &bull; Express &bull; Pure Node.js &bull; Port 3000</p>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
