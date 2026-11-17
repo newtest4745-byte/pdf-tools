@@ -1,0 +1,40 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Storage and generated screenshots/media
+uploads/
+screenshots/
+public/screenshots/
+test-screenshots/
+*.png
+*.jpg
+*.jpeg
+*.docx
+!public/screenshots/.gitkeep
+
+# Temporary & system files
+tmp/
+temp/
+*.tmp
+.DS_Store
+Thumbs.db
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Environment and secrets
+.env
+.env.local
+.env.*.local
+
+# Editor & OS directories
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
