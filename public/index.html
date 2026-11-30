@@ -4,6 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>PDF Visual Studio &amp; Color Inverter</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -39,67 +42,85 @@
 
       <!-- Home Section / Feature Showcase -->
       <section id="homeSection" class="home-section">
+
+        <!-- Hero -->
         <div class="home-hero">
-          <div class="home-hero-badge">⚡ ALL-IN-ONE PDF TOOLS</div>
-          <h2>Visual PDF Inspector &amp; Color Studio</h2>
-          <p>Select a tool below to process slides, crop unwanted margins, or invert colors for comfortable dark mode reading and ink-saving printouts.</p>
+          <p class="home-hero-label">PDF · Word · PowerPoint · Thumbnails</p>
+          <h2>Your Content Studio,<br>All in One Place</h2>
+          <p class="home-hero-desc">Four specialised tools to process, convert, and design your teaching content — offline, instant, no subscriptions.</p>
         </div>
 
+        <!-- Tool Cards: 2×2 compact grid -->
         <div class="features-grid">
-          <!-- Feature Card 1: 2-Column Word Notes -->
-          <div class="feature-card feature-primary" id="cardNotesFeature" title="Click to open this tool and add PDF files">
-            <div class="feature-header-row">
-              <div class="feature-icon-wrap">
-                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-                  <polyline points="14 2 14 8 20 8"></polyline>
-                  <line x1="16" y1="13" x2="8" y2="13"></line>
-                  <line x1="16" y1="17" x2="8" y2="17"></line>
-                </svg>
-              </div>
-              <div class="feature-title-block">
-                <h3>2-Column PDF Notes to Word (.docx)</h3>
-                <span class="feature-sub">Cuts paper consumption by 60%+</span>
-              </div>
-            </div>
 
-            <div class="feature-body">
-              <p>Turn slides and lecture PDFs into compact, print-ready 2-column Word notes. Auto-crops margins to 3px, eliminates redundant pages, and fits screenshots edge-to-edge.</p>
-            </div>
-
-            <div class="feature-footer">
-              <button type="button" class="btn btn-primary btn-feature-launch" id="btnLaunchNotesTool">
-                <span>➕ Add PDF &amp; Create Notes</span>
-                <span class="arrow-icon">→</span>
-              </button>
+          <!-- Card 1: 2-Column PDF Notes -->
+          <div class="feature-card feature-primary" id="cardNotesFeature">
+            <div class="fc-accent fc-accent-indigo"></div>
+            <div class="fc-inner">
+              <div class="fc-head">
+                <div class="fc-icon fc-icon-indigo">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+                </div>
+                <div class="fc-title-group">
+                  <h3>2-Column PDF Notes</h3>
+                  <span class="fc-tag">PDF → Word · Saves 60% paper</span>
+                </div>
+              </div>
+              <button type="button" class="btn btn-primary btn-fc" id="btnLaunchNotesTool">Add PDF &amp; Create Notes <span class="arrow-icon">→</span></button>
             </div>
           </div>
 
-          <!-- Feature Card 2: PDF Color Inverter -->
-          <div class="feature-card feature-inverter" id="cardInverterFeature" title="Click to open PDF Color Inverter">
-            <div class="feature-header-row">
-              <div class="feature-icon-wrap icon-cyan">
-                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-                </svg>
+          <!-- Card 2: PDF Color Inverter -->
+          <div class="feature-card feature-inverter" id="cardInverterFeature">
+            <div class="fc-accent fc-accent-cyan"></div>
+            <div class="fc-inner">
+              <div class="fc-head">
+                <div class="fc-icon fc-icon-cyan">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+                </div>
+                <div class="fc-title-group">
+                  <h3>PDF Color Inverter</h3>
+                  <span class="fc-tag">Dark Mode · OLED Black · Toner Saving</span>
+                </div>
               </div>
-              <div class="feature-title-block">
-                <h3>PDF Color Inverter &amp; Dark Mode</h3>
-                <span class="feature-sub">Night reading, OLED black &amp; toner saving</span>
-              </div>
-            </div>
-
-            <div class="feature-body">
-              <p>Transform bright PDF pages into eye-friendly dark mode, OLED deep black, or invert dark slides to clean white paper with inverted text and edge-to-edge PDF export.</p>
-            </div>
-
-            <div class="feature-footer">
-              <button type="button" class="btn btn-cyan btn-feature-launch" id="btnLaunchInverterTool">
-                <span>🌓 Invert PDF Colors</span>
-                <span class="arrow-icon">→</span>
-              </button>
+              <button type="button" class="btn btn-cyan btn-fc" id="btnLaunchInverterTool">Invert PDF Colors <span class="arrow-icon">→</span></button>
             </div>
           </div>
+
+          <!-- Card 3: Thumbnail Studio -->
+          <div class="feature-card feature-thumbnail" id="cardThumbnailFeature">
+            <div class="fc-accent fc-accent-amber"></div>
+            <div class="fc-inner">
+              <div class="fc-head">
+                <div class="fc-icon fc-icon-amber">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="3"></rect><path d="M6 10h6"></path><path d="M6 14h4"></path><circle cx="16.5" cy="11.5" r="2.5"></circle></svg>
+                </div>
+                <div class="fc-title-group">
+                  <h3>YouTube Thumbnail Studio</h3>
+                  <span class="fc-tag">Auto Text Fit · JPG Export</span>
+                </div>
+              </div>
+              <button type="button" class="btn btn-amber btn-fc" id="btnLaunchThumbnailTool">Create Thumbnail <span class="arrow-icon">→</span></button>
+            </div>
+          </div>
+
+          <!-- Card 4: MCQ Slide Generator -->
+          <div class="feature-card feature-mcq" id="cardMcqFeature">
+            <div class="fc-accent fc-accent-emerald"></div>
+            <div class="fc-inner">
+              <div class="fc-head">
+                <div class="fc-icon fc-icon-emerald">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line><path d="M7 8h10"></path><path d="M7 12h6"></path></svg>
+                </div>
+                <div class="fc-title-group">
+                  <h3>MCQ Slide Generator</h3>
+                  <span class="fc-tag">Word → PowerPoint · Math · Images</span>
+                </div>
+              </div>
+              <button type="button" class="btn btn-emerald btn-fc" id="btnLaunchMcqTool">Generate MCQ Slides <span class="arrow-icon">→</span></button>
+            </div>
+          </div>
+
         </div>
       </section>
 
@@ -529,6 +550,570 @@
         </div>
       </section>
 
+      <!-- Section: YouTube Thumbnail Topic Studio -->
+      <section id="thumbnailSection" class="thumbnail-section" style="display: none;">
+        <div class="upload-section-nav">
+          <button type="button" class="btn-back-home" id="btnThumbnailBackToHome" title="Back to tools home">
+            ← Back to Tools
+          </button>
+          <span class="upload-feature-pill pill-amber">Tool: YouTube Thumbnail Topic Studio</span>
+        </div>
+
+        <div class="thumbnail-studio-layout">
+          <!-- Left Controls Column -->
+          <div class="thumb-controls-panel">
+            <!-- Topic Input & Settings -->
+            <div class="thumb-panel-card thumb-editor-card">
+              <div class="thumb-panel-header thumb-panel-header-split">
+                <div class="thumb-panel-title-left">
+                  <span class="thumb-step-badge">✍️</span>
+                  <div>
+                    <h3>Enter Lecture Topic</h3>
+                    <p class="thumb-panel-sub">White uppercase text · auto-fitted</p>
+                  </div>
+                </div>
+                <button type="button" id="btnClearTopicInput" class="btn-clear-topic" style="display: none;" title="Clear topic text">
+                  Clear
+                </button>
+              </div>
+
+              <textarea
+                id="thumbTopicInput"
+                class="thumb-topic-input"
+                rows="3"
+                placeholder="Type your topic here (e.g. Percentage Part 1)..."
+              ></textarea>
+
+              <!-- Last Recorded Topic for Selected Teacher -->
+              <div class="thumb-last-topic-banner" id="thumbLastTopicBanner" style="display: none;">
+                <div class="last-topic-text-wrap">
+                  <span class="last-topic-label">Last:</span>
+                  <span class="last-topic-value" id="thumbLastTopicValue">—</span>
+                  <span class="last-topic-date" id="thumbLastTopicDate"></span>
+                </div>
+                <button type="button" class="btn-reuse-topic" id="btnReuseLastTopic" title="Load last topic into editor">
+                  ↻ Reuse
+                </button>
+              </div>
+
+              <!-- Sample Topics Quick Fill -->
+              <div class="thumb-samples-row">
+                <span class="thumb-samples-label">Quick test topics</span>
+                <div class="thumb-sample-chips" id="thumbSampleChips">
+                  <button type="button" class="sample-chip" data-topic="Percentage Part 1">Percentage Part 1</button>
+                  <button type="button" class="sample-chip" data-topic="Indian Polity Marathon">Indian Polity Marathon</button>
+                  <button type="button" class="sample-chip" data-topic="Profit and Loss Shortcuts">Profit &amp; Loss</button>
+                  <button type="button" class="sample-chip" data-topic="Complete Modern History of India for All Competitive Exams">Long Topic</button>
+                </div>
+              </div>
+
+              <!-- Alignment & Guide Box Toggle -->
+              <div class="thumb-options-row">
+                <div class="thumb-align-group">
+                  <span class="thumb-opt-label">Text Alignment</span>
+                  <div class="thumb-align-pills" id="thumbAlignPills">
+                    <button type="button" class="align-pill active" data-align="center">Center</button>
+                    <button type="button" class="align-pill" data-align="left">Left</button>
+                  </div>
+                </div>
+                <label class="thumb-checkbox-label">
+                  <input type="checkbox" id="chkThumbShowBox" />
+                  <span>Show safe free-area guide</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Active Template Summary Card -->
+            <div class="thumb-panel-card thumb-active-card" id="thumbActiveTemplateCard">
+              <div class="thumb-active-thumb-wrap">
+                <img id="thumbActiveMiniImg" class="thumb-active-mini-img" src="" alt="" style="display: none;" />
+              </div>
+              <div class="thumb-active-info">
+                <span class="thumb-active-kicker">Active Teacher Template</span>
+                <strong class="thumb-active-name" id="thumbActiveCardName">Select from Day's Teachers</strong>
+                <span class="thumb-active-class-meta" id="thumbActiveClassMeta">Click any class on the right panel</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Center Live Preview & Export Column -->
+          <div class="thumb-preview-panel">
+            <div class="thumb-preview-header">
+              <div class="thumb-preview-title-wrap">
+                <span class="doc-badge badge-amber">LIVE PREVIEW</span>
+                <span class="thumb-selected-teacher" id="thumbSelectedTeacherLabel">Select a teacher</span>
+              </div>
+              <div class="thumb-preview-actions">
+                <span class="thumb-dims-pill" id="thumbDimsPill">1280 × 720 · JPG</span>
+                <button type="button" id="btnDownloadThumbnail" class="btn btn-amber btn-download-thumb" disabled>
+                  <span>📥 Download JPG</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="thumb-canvas-stage" id="thumbCanvasStage">
+              <canvas id="thumbnailPreviewCanvas" class="thumb-preview-canvas"></canvas>
+              <div class="thumb-canvas-placeholder" id="thumbCanvasPlaceholder">
+                Select a teacher from Day's Teachers on the right to preview your YouTube thumbnail.
+              </div>
+            </div>
+
+            <!-- Auto-calculated layout telemetry -->
+            <div class="thumb-metrics-bar" id="thumbMetricsBar">
+              <div class="thumb-metric-item">
+                <span class="metric-label">Detected Free Area</span>
+                <span class="metric-value" id="metricFreeArea">—</span>
+              </div>
+              <div class="thumb-metric-item">
+                <span class="metric-label">Auto Font Size</span>
+                <span class="metric-value" id="metricFontSize">—</span>
+              </div>
+              <div class="thumb-metric-item">
+                <span class="metric-label">Color &amp; Case</span>
+                <span class="metric-value">#FFFFFF · UPPERCASE</span>
+              </div>
+              <div class="thumb-metric-item metric-filename">
+                <span class="metric-label">Export Filename</span>
+                <span class="metric-value" id="metricFilename">—</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Side Panel: Current Day's Teachers List + Created Toggle + Calendar -->
+          <aside class="thumb-right-panel" id="thumbRightPanel">
+            <div class="right-panel-header">
+              <div class="right-panel-title-wrap">
+                <h3>📅 Day's Teachers</h3>
+                <span class="right-panel-date" id="agendaDateTitle">Today</span>
+              </div>
+              <div class="right-panel-actions">
+                <button type="button" id="btnToggleScheduleHub" class="btn btn-secondary btn-sm" title="Show or hide monthly calendar">
+                  🗓️ Calendar
+                </button>
+                <button type="button" id="btnOpenScheduleModal" class="btn btn-amber btn-sm" title="Add new scheduled class">
+                  + Add
+                </button>
+              </div>
+            </div>
+
+            <!-- Collapsible Compact Calendar -->
+            <div class="right-calendar-drawer" id="scheduleHubBody" style="display: none;">
+              <div class="calendar-panel">
+                <div class="calendar-nav">
+                  <button type="button" id="btnCalPrevMonth" class="btn-cal-nav" title="Previous Month">◀</button>
+                  <span class="calendar-month-label" id="calMonthLabel">November 2026</span>
+                  <div style="display:flex;gap:4px;">
+                    <button type="button" id="btnScheduleJumpToday" class="btn-cal-today" title="Jump to Today">Today</button>
+                    <button type="button" id="btnCalNextMonth" class="btn-cal-nav" title="Next Month">▶</button>
+                  </div>
+                </div>
+                <div class="calendar-weekdays">
+                  <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+                </div>
+                <div class="calendar-days-grid" id="calDaysGrid">
+                  <!-- Populated by JS -->
+                </div>
+              </div>
+            </div>
+
+            <!-- Progress Summary & Filter Bar -->
+            <div class="right-progress-card">
+              <div class="right-progress-row">
+                <span class="right-progress-text" id="scheduleTodaySummary">0 / 0 Created</span>
+                <div class="right-filter-pills" id="rightFilterPills">
+                  <button type="button" class="filter-pill active" data-filter="all">All</button>
+                  <button type="button" class="filter-pill" data-filter="pending">Pending</button>
+                  <button type="button" class="filter-pill" data-filter="created">Done</button>
+                </div>
+                <span class="agenda-count-pill" id="agendaCountPill">0</span>
+              </div>
+              <div class="right-progress-track">
+                <div class="right-progress-fill" id="rightProgressFill" style="width: 0%;"></div>
+              </div>
+            </div>
+
+            <!-- Vertical List of Teachers / Classes for Selected Day -->
+            <div class="right-teachers-list" id="agendaClassesList">
+              <!-- Populated by JS -->
+            </div>
+            <div class="agenda-empty" id="agendaEmptyState" style="display: none;">
+              No matching classes for this view. Click <strong>+ Add</strong> to schedule one.
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- Section: MCQ Slide Generator -->
+      <section id="mcqSection" class="upload-section mcq-section mcq-saas-shell" aria-labelledby="mcqSectionHeading" style="display: none;">
+        <div class="upload-section-nav mcq-saas-topbar">
+          <div class="mcq-saas-brand">
+            <button type="button" class="btn-back-home" id="btnMcqBackToHome" aria-label="Back to tools home">
+              ← Back to Tools
+            </button>
+            <h2 id="mcqSectionHeading" class="mcq-saas-title">MCQ Slide Studio</h2>
+            <span id="mcqSaasReadyPill" class="upload-feature-pill pill-emerald">Cambria Default</span>
+          </div>
+          <div class="mcq-saas-top-actions">
+            <button type="button" id="btnMcqTopDownload" class="btn btn-secondary btn-sm">⚡ Download .pptx</button>
+            <button type="button" id="btnMcqTopPreview" class="btn btn-emerald btn-sm">👁️ Preview Slides →</button>
+          </div>
+        </div>
+
+        <div class="mcq-saas-layout">
+          <div class="upload-card mcq-generator-card mcq-saas-sidebar">
+            <form id="mcqGeneratorForm" class="mcq-form-grid" novalidate>
+              <div class="mcq-files-row">
+              <div class="mcq-input-group">
+                <label for="mcqTemplateInput">1. PowerPoint Template (<code>.pptx</code>)</label>
+
+                <div class="mcq-library-box" id="mcqSavedTemplatesBox">
+                  <div class="mcq-library-header">
+                    <span class="mcq-library-title">📚 Saved Templates</span>
+                  </div>
+                  <div id="mcqSavedTemplatesList" class="mcq-saved-list" role="list" aria-live="polite">
+                    <span class="mcq-hint">Loading...</span>
+                  </div>
+                  <div id="mcqSelectedSavedTemplateBanner" class="mcq-selected-saved-banner" style="display: none;">
+                    <span id="mcqSelectedSavedTemplateLabel">Using saved template</span>
+                    <div class="mcq-item-actions">
+                      <button type="button" id="btnEditSelectedSavedTemplate" class="mcq-mini-btn">✏️ Edit Template</button>
+                      <button type="button" id="btnClearSavedTemplate" class="mcq-mini-btn">Clear</button>
+                    </div>
+                  </div>
+                </div>
+
+                <input
+                  type="file"
+                  id="mcqTemplateInput"
+                  accept=".pptx"
+                  class="mcq-file-input"
+                />
+                <div class="mcq-save-template-row" id="mcqSaveTemplateRow" style="display: none;">
+                  <input
+                    type="text"
+                    id="mcqSaveTemplateName"
+                    class="mcq-text-input"
+                    placeholder="Template name (optional)"
+                    aria-label="Template name to save"
+                  />
+                  <button type="button" id="btnEditUploadedTemplate" class="btn-secondary mcq-save-btn">
+                    ✏️ Edit Template
+                  </button>
+                  <button type="button" id="btnSaveMcqTemplate" class="btn-secondary mcq-save-btn">
+                    💾 Save for Reuse
+                  </button>
+                </div>
+                <div id="mcqTemplateInspectBox" class="mcq-inspect-box" role="status" aria-live="polite" style="display: none;"></div>
+              </div>
+
+              <div class="mcq-input-group">
+                <label for="mcqQuestionsInput">2. Word Question Banks (<code>.docx</code>)</label>
+                <input
+                  type="file"
+                  id="mcqQuestionsInput"
+                  accept=".docx"
+                  multiple
+                  class="mcq-file-input"
+                  aria-describedby="mcqQuestionsHint"
+                />
+                <span id="mcqQuestionsHint" class="mcq-hint">5–6 column table. Select multiple files to merge into one PPT.</span>
+
+                <div id="mcqDocxQueueBox" class="mcq-queue-box" style="display: none;">
+                  <div class="mcq-library-header">
+                    <span id="mcqDocxQueueSummary" class="mcq-library-title">0 files queued</span>
+                    <button type="button" id="btnClearDocxQueue" class="mcq-mini-btn">Clear All</button>
+                  </div>
+                  <div id="mcqDocxQueueList" class="mcq-queue-list" role="list"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="mcq-subpanel-grid">
+              <div class="mcq-input-group mcq-panel-card">
+                <label for="mcqFontFamilySelect">3. Font (Optional)</label>
+                <div class="mcq-font-controls">
+                  <div class="mcq-field-col">
+                    <label for="mcqFontFamilySelect" class="mcq-sublabel">Font Family</label>
+                    <select id="mcqFontFamilySelect" class="mcq-select-input">
+                      <option value="Cambria" selected>Cambria (Default)</option>
+                      <option value="">Keep Template Font</option>
+                      <option value="Arial">Arial</option>
+                      <option value="Calibri">Calibri</option>
+                      <option value="Montserrat">Montserrat</option>
+                      <option value="Poppins">Poppins</option>
+                      <option value="Roboto">Roboto</option>
+                      <option value="Times New Roman">Times New Roman</option>
+                      <option value="Georgia">Georgia</option>
+                      <option value="Verdana">Verdana</option>
+                      <option value="Tahoma">Tahoma</option>
+                      <option value="Trebuchet MS">Trebuchet MS</option>
+                      <option value="__custom__">Custom Font...</option>
+                    </select>
+                  </div>
+                  <div class="mcq-field-col" id="mcqCustomFontWrap" style="display: none;">
+                    <label for="mcqFontFamilyCustom" class="mcq-sublabel">Custom Font</label>
+                    <input type="text" id="mcqFontFamilyCustom" class="mcq-text-input" placeholder="e.g., Noto Sans" />
+                  </div>
+                  <div class="mcq-field-col mcq-field-narrow">
+                    <label for="mcqQuestionFontPt" class="mcq-sublabel">Question (pt)</label>
+                    <input type="number" id="mcqQuestionFontPt" class="mcq-number-input" min="12" max="72" placeholder="Auto" />
+                  </div>
+                  <div class="mcq-field-col mcq-field-narrow">
+                    <label for="mcqOptionFontPt" class="mcq-sublabel">Option (pt)</label>
+                    <input type="number" id="mcqOptionFontPt" class="mcq-number-input" min="12" max="64" placeholder="Auto" />
+                  </div>
+                </div>
+              </div>
+
+              <div class="mcq-input-group mcq-panel-card">
+                <label for="mcqThumbnailUploadInput">4. Thumbnail Slides (Optional)</label>
+
+                <div class="mcq-thumb-upload-row">
+                  <input
+                    type="text"
+                    id="mcqThumbnailNameInput"
+                    class="mcq-text-input"
+                    placeholder="Label (optional)"
+                    aria-label="Thumbnail label"
+                  />
+                  <input
+                    type="file"
+                    id="mcqThumbnailUploadInput"
+                    accept="image/png,image/jpeg,image/webp,image/gif"
+                    multiple
+                    class="mcq-file-input"
+                    aria-label="Upload thumbnail images"
+                  />
+                </div>
+
+                <div id="mcqSavedThumbnailsGallery" class="mcq-thumb-gallery" aria-live="polite">
+                  <span class="mcq-hint">Loading...</span>
+                </div>
+
+                <div id="mcqThumbPlacementsWrap" class="mcq-thumb-placements-wrap" style="display: none;">
+                  <div class="mcq-library-header">
+                    <span class="mcq-library-title">📌 In This PPT (<span id="mcqThumbPlacementCount">0</span>)</span>
+                    <button type="button" id="btnClearThumbPlacements" class="mcq-mini-btn">Remove All</button>
+                  </div>
+                  <div id="mcqThumbnailPlacementsList" class="mcq-placements-list"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="mcq-input-group mcq-slide-num-group">
+              <label for="mcqStartSlideInput">5. Template Slide Number</label>
+              <div class="mcq-slide-num-row">
+                <input
+                  type="number"
+                  id="mcqStartSlideInput"
+                  min="1"
+                  step="1"
+                  value="1"
+                  class="mcq-number-input"
+                  aria-describedby="mcqStartSlideHint"
+                  required
+                />
+                <button
+                  type="button"
+                  id="btnToggleMcqVisualEditor"
+                  class="btn btn-secondary btn-sm"
+                  aria-expanded="false"
+                  aria-controls="mcqAddShapesPanel"
+                  style="display: none;"
+                >
+                  🎯 Customize / Add Shapes Visually
+                </button>
+              </div>
+              <span id="mcqStartSlideHint" class="mcq-hint">Slide cloned for each question (later slides stay at the end).</span>
+              <div id="mcqSlideWarning" class="mcq-slide-warning" role="status" aria-live="polite" style="display: none;"></div>
+
+              <fieldset id="mcqAddShapesPanel" class="mcq-add-shapes-panel" style="display: none;">
+                <legend class="mcq-sr-only">MCQ Shape Placement and Styling Controls</legend>
+                <div class="mcq-add-shapes-header">
+                  <label class="mcq-auto-add-toggle" for="chkAutoAddMcqShapes">
+                    <input type="checkbox" id="chkAutoAddMcqShapes" />
+                    <span>➕ Auto-add missing MCQ shapes on this slide when previewing / generating</span>
+                  </label>
+                  <button type="button" id="btnSaveMcqShapesTemplate" class="btn btn-secondary btn-sm">
+                    💾 Save Template with Shapes (.pptx)
+                  </button>
+                </div>
+
+                <div class="mcq-shape-config-grid">
+                  <label class="mcq-cfg-field" for="cfgShapeLeftPct">
+                    <span>Left (%)</span>
+                    <input type="number" id="cfgShapeLeftPct" min="0" max="80" step="1" value="6" />
+                  </label>
+                  <label class="mcq-cfg-field" for="cfgShapeTopPct">
+                    <span>Top (%)</span>
+                    <input type="number" id="cfgShapeTopPct" min="0" max="80" step="1" value="14" />
+                  </label>
+                  <label class="mcq-cfg-field" for="cfgShapeWidthPct">
+                    <span>Width (%)</span>
+                    <input type="number" id="cfgShapeWidthPct" min="20" max="100" step="1" value="88" />
+                  </label>
+                  <label class="mcq-cfg-field" for="cfgShapeQFontPt">
+                    <span>Q Font (pt)</span>
+                    <input type="number" id="cfgShapeQFontPt" min="14" max="60" step="1" value="26" />
+                  </label>
+                  <label class="mcq-cfg-field" for="cfgShapeOptFontPt">
+                    <span>Opt Font (pt)</span>
+                    <input type="number" id="cfgShapeOptFontPt" min="14" max="60" step="1" value="24" />
+                  </label>
+                  <label class="mcq-cfg-field" for="cfgShapeFontFamily">
+                    <span>Font Family</span>
+                    <input type="text" id="cfgShapeFontFamily" value="Cambria" />
+                  </label>
+                  <label class="mcq-cfg-field" for="cfgShapeQColor">
+                    <span>Q Color</span>
+                    <input type="color" id="cfgShapeQColor" value="#FFFFFF" />
+                  </label>
+                  <label class="mcq-cfg-field" for="cfgShapeOptColor">
+                    <span>Opt Color</span>
+                    <input type="color" id="cfgShapeOptColor" value="#FFE066" />
+                  </label>
+                </div>
+
+                <div class="mcq-shape-config-checks">
+                  <label class="mcq-guides-toggle" for="cfgShapeQBold">
+                    <input type="checkbox" id="cfgShapeQBold" checked />
+                    <span>Bold Question</span>
+                  </label>
+                  <label class="mcq-guides-toggle" for="cfgShapeOptBold">
+                    <input type="checkbox" id="cfgShapeOptBold" />
+                    <span>Bold Options</span>
+                  </label>
+                  <label class="mcq-guides-toggle" for="cfgShapeIncludeOpt5">
+                    <input type="checkbox" id="cfgShapeIncludeOpt5" />
+                    <span>Also add MCQ_Option5</span>
+                  </label>
+                </div>
+
+                <!-- Interactive Visual Placement Editor -->
+                <div class="mcq-visual-editor-wrap" id="mcqVisualEditorWrap">
+                  <div class="mcq-visual-editor-bar">
+                    <span class="mcq-visual-editor-title" id="mcqVisualEditorHelp">
+                      🎯 Drag box to move · Drag handles to resize · Keyboard: Arrow keys move, Shift+Left/Right resizes width
+                    </span>
+                    <div class="mcq-preset-pills" role="group" aria-label="Layout width and position presets">
+                      <button type="button" class="mcq-preset-pill" data-left="6" data-top="14" data-width="88">Wide (88%)</button>
+                      <button type="button" class="mcq-preset-pill" data-left="5" data-top="16" data-width="50">Left Half</button>
+                      <button type="button" class="mcq-preset-pill" data-left="44" data-top="16" data-width="50">Right Half</button>
+                      <button type="button" class="mcq-preset-pill" data-left="15" data-top="15" data-width="70">Center (70%)</button>
+                    </div>
+                  </div>
+                  <div class="mcq-visual-stage-outer">
+                    <div id="mcqVisualCanvas" class="mcq-visual-canvas" aria-describedby="mcqVisualEditorHelp"></div>
+                  </div>
+                </div>
+              </fieldset>
+            </div>
+
+            <div id="mcqStatusBanner" class="mcq-status-banner" role="status" aria-live="polite" style="display: none;"></div>
+
+            <div class="form-bottom-bar mcq-saas-sticky-actions">
+              <div class="mcq-actions-row">
+                <button type="button" id="btnGenerateMcqSlides" class="btn btn-secondary btn-lg">
+                  <span id="btnGenerateMcqText">⚡ Download .pptx</span>
+                </button>
+                <button type="submit" id="btnPreviewMcqSlides" class="btn btn-emerald btn-lg">
+                  <span id="btnPreviewMcqText">👁️ Preview Slides</span>
+                  <span class="arrow-icon" aria-hidden="true">→</span>
+                </button>
+              </div>
+            </div>
+          </form>
+        </div>
+
+        <div class="mcq-saas-main" id="mcqSaasMain">
+          <div id="mcqWorkspacePlaceholder" class="mcq-saas-welcome">
+            <div class="mcq-welcome-badge">PowerPoint Studio Ready</div>
+            <h3>Build Your Presentation in 3 Simple Steps</h3>
+            <div class="mcq-welcome-steps">
+              <div class="mcq-welcome-step" id="mcqStepBadgeTpl">
+                <span class="mcq-step-num">1</span>
+                <div>
+                  <strong>Choose or Edit Template</strong>
+                  <p id="mcqStepDescTpl">Pick a saved template or upload a .pptx file on the left.</p>
+                </div>
+              </div>
+              <div class="mcq-welcome-step" id="mcqStepBadgeDocx">
+                <span class="mcq-step-num">2</span>
+                <div>
+                  <strong>Add Word Question Banks</strong>
+                  <p id="mcqStepDescDocx">Upload one or multiple .docx tables to merge sequentially.</p>
+                </div>
+              </div>
+              <div class="mcq-welcome-step" id="mcqStepBadgeOpt">
+                <span class="mcq-step-num">3</span>
+                <div>
+                  <strong>Customize Font &amp; Thumbnails</strong>
+                  <p>Default font is <strong>Cambria</strong>. Add reusable thumbnails at any position.</p>
+                </div>
+              </div>
+            </div>
+            <div class="mcq-welcome-cta">
+              <button type="button" id="btnMcqWelcomePreview" class="btn btn-emerald btn-lg">
+                👁️ Preview Slides in PowerPoint View →
+              </button>
+            </div>
+          </div>
+
+          <!-- PowerPoint-Style Preview Studio -->
+          <div id="mcqPreviewWrap" class="upload-card mcq-preview-wrap ppt-studio" role="region" aria-label="PowerPoint slide preview" style="display: none;">
+          <div class="ppt-ribbon">
+            <div class="ppt-ribbon-left">
+              <span class="ppt-app-badge" aria-hidden="true">P</span>
+              <span id="mcqPreviewDeckTitle" class="ppt-deck-title">presentation.pptx</span>
+            </div>
+
+            <div class="mcq-preview-nav">
+              <button type="button" id="btnMcqPrevSlide" class="btn btn-secondary btn-sm" aria-label="Previous slide">◀ Prev</button>
+              <button type="button" id="btnMcqNextSlide" class="btn btn-secondary btn-sm" aria-label="Next slide">Next ▶</button>
+            </div>
+
+            <div class="mcq-preview-controls">
+              <label class="mcq-guides-toggle" for="chkMcqShowGuides">
+                <input type="checkbox" id="chkMcqShowGuides" />
+                <span>Guides</span>
+              </label>
+              <button type="button" id="btnMcqFullPage" class="btn btn-secondary btn-sm" aria-pressed="false" title="Open PowerPoint preview in full page view">
+                ⛶ Full Page
+              </button>
+              <button type="button" id="btnMcqFullscreen" class="btn btn-secondary btn-sm" title="Start Slideshow (Fullscreen)">
+                ▶ Present
+              </button>
+              <button type="button" id="btnDownloadPreviewMcq" class="btn btn-emerald btn-sm">
+                📥 Download .pptx
+              </button>
+            </div>
+          </div>
+
+          <div class="ppt-workspace" id="mcqPptWorkspace">
+            <aside class="ppt-sidebar" aria-label="Slide thumbnails">
+              <div id="mcqSlidePills" class="ppt-filmstrip" role="tablist" aria-label="Presentation slides"></div>
+            </aside>
+
+            <div class="mcq-stage-outer ppt-viewport" id="mcqStageOuter">
+              <div id="mcqSlideStage" class="mcq-slide-stage" role="img" aria-label="Active slide view"></div>
+              <div id="mcqFullscreenHud" class="ppt-fullscreen-hud" style="display: none;">
+                <button type="button" id="btnFsPrev" class="ppt-hud-btn" aria-label="Previous slide">◀</button>
+                <span id="mcqFsCounter" class="ppt-hud-counter">1 / 1</span>
+                <button type="button" id="btnFsNext" class="ppt-hud-btn" aria-label="Next slide">▶</button>
+                <button type="button" id="btnFsExit" class="ppt-hud-btn ppt-hud-exit" aria-label="Exit slideshow">✕ Exit</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="ppt-statusbar">
+            <span id="mcqSlideCounter" class="ppt-status-slide" role="status" aria-live="polite">Slide 1 of 1</span>
+            <div id="mcqPreviewMetrics" class="mcq-preview-metrics ppt-status-metrics" aria-label="Slide details"></div>
+          </div>
+          </div>
+        </div>
+        </div>
+      </section>
+
     </main>
 
     <!-- Lightbox Zoom Modal -->
@@ -548,12 +1133,222 @@
       <button type="button" class="btn-close-toast" id="btnCloseToast" title="Dismiss">&times;</button>
     </div>
 
+    <!-- Schedule Class Modal -->
+    <div id="scheduleModal" class="schedule-modal" style="display: none;">
+      <div class="schedule-modal-backdrop" id="scheduleModalBackdrop"></div>
+      <div class="schedule-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="scheduleModalTitle">
+        <div class="schedule-modal-header">
+          <h3 id="scheduleModalTitle">📅 Schedule Class</h3>
+          <button type="button" class="btn-modal-close" id="btnCloseScheduleModal" title="Close">&times;</button>
+        </div>
+        <form id="scheduleForm" class="schedule-form">
+          <input type="hidden" id="schedEditId" value="" />
+
+          <div class="sched-form-row">
+            <div class="sched-field">
+              <label for="schedTeacherInput">Teacher Name</label>
+              <input
+                type="text"
+                id="schedTeacherInput"
+                list="schedTeacherDatalist"
+                placeholder="e.g. Anil Sir"
+                required
+              />
+              <datalist id="schedTeacherDatalist"></datalist>
+            </div>
+            <div class="sched-field">
+              <label for="schedSubjectInput">Subject</label>
+              <input type="text" id="schedSubjectInput" placeholder="e.g. Maths, English" required />
+            </div>
+          </div>
+
+          <div class="sched-form-row">
+            <div class="sched-field">
+              <label for="schedBatchesInput">Batches (comma-separated)</label>
+              <input type="text" id="schedBatchesInput" placeholder="e.g. Class 6th, RMS Class 6th" required />
+            </div>
+            <div class="sched-field sched-field-time">
+              <label for="schedTimeInput">Start Time</label>
+              <input type="time" id="schedTimeInput" value="16:30" required />
+            </div>
+          </div>
+
+          <div class="sched-field">
+            <label>Repeat Days (Weekly)</label>
+            <div class="sched-days-grid" id="schedDaysGrid">
+              <label class="sched-day-chip"><input type="checkbox" value="Monday" checked /><span>Mon</span></label>
+              <label class="sched-day-chip"><input type="checkbox" value="Tuesday" checked /><span>Tue</span></label>
+              <label class="sched-day-chip"><input type="checkbox" value="Wednesday" checked /><span>Wed</span></label>
+              <label class="sched-day-chip"><input type="checkbox" value="Thursday" checked /><span>Thu</span></label>
+              <label class="sched-day-chip"><input type="checkbox" value="Friday" checked /><span>Fri</span></label>
+              <label class="sched-day-chip"><input type="checkbox" value="Saturday" checked /><span>Sat</span></label>
+              <label class="sched-day-chip"><input type="checkbox" value="Sunday" /><span>Sun</span></label>
+            </div>
+          </div>
+
+          <div class="sched-form-row sched-form-row-opts">
+            <div class="sched-field">
+              <label for="schedSpecificDateInput">Or Specific Date (optional one-off class)</label>
+              <input type="date" id="schedSpecificDateInput" />
+            </div>
+            <label class="sched-combined-check">
+              <input type="checkbox" id="schedCombinedCheck" />
+              <span>Combined Batch</span>
+            </label>
+          </div>
+
+          <div class="sched-form-error" id="schedFormError" style="display: none;"></div>
+
+          <div class="schedule-modal-footer">
+            <button type="button" class="btn btn-secondary btn-sm" id="btnCancelScheduleModal">Cancel</button>
+            <button type="submit" class="btn btn-amber btn-sm" id="btnSaveSchedule">💾 Save Schedule</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Template Editor Modal (Prepare & Edit Pages / Text Boxes for Reuse) -->
+    <div id="mcqTemplateEditorModal" class="tpl-ed-modal" style="display: none;">
+      <div class="tpl-ed-backdrop" id="tplEdBackdrop"></div>
+      <div class="tpl-ed-dialog" role="dialog" aria-modal="true" aria-labelledby="tplEdTitle">
+        <div class="tpl-ed-header">
+          <div class="tpl-ed-header-left">
+            <h3 id="tplEdTitle">✏️ Edit Template</h3>
+            <input
+              type="text"
+              id="tplEdNameInput"
+              class="mcq-text-input tpl-ed-name-input"
+              placeholder="Template name"
+              aria-label="Template name"
+            />
+          </div>
+          <button type="button" id="btnTplEdClose" class="btn-modal-close" aria-label="Close template editor">&times;</button>
+        </div>
+
+        <div class="tpl-ed-body">
+          <aside class="tpl-ed-pages-col" aria-label="Template pages">
+            <div class="tpl-ed-col-bar">
+              <span class="mcq-library-title">Pages (<span id="tplEdPageCount">0</span>)</span>
+              <div class="mcq-item-actions">
+                <button type="button" id="btnTplEdDupSlide" class="mcq-mini-btn" title="Duplicate active page">+ Duplicate</button>
+                <button type="button" id="btnTplEdAddBlank" class="mcq-mini-btn" title="Add blank themed page">+ Blank</button>
+              </div>
+            </div>
+            <div id="tplEdPagesList" class="tpl-ed-pages-list" role="list"></div>
+          </aside>
+
+          <div class="tpl-ed-canvas-col">
+            <div class="tpl-ed-format-bar" id="tplEdFormatBar" aria-label="Selected text box controls">
+              <div class="tpl-ed-tool-group">
+                <select id="tplEdFontFamily" class="tpl-ed-select" title="Font family" aria-label="Font family">
+                  <option value="">Original Font</option>
+                  <option value="Cambria">Cambria</option>
+                  <option value="Arial">Arial</option>
+                  <option value="Calibri">Calibri</option>
+                  <option value="Montserrat">Montserrat</option>
+                  <option value="Poppins">Poppins</option>
+                  <option value="Roboto">Roboto</option>
+                  <option value="Times New Roman">Times New Roman</option>
+                  <option value="Georgia">Georgia</option>
+                  <option value="Verdana">Verdana</option>
+                  <option value="Tahoma">Tahoma</option>
+                  <option value="Trebuchet MS">Trebuchet MS</option>
+                  <option value="__custom__">Custom Font...</option>
+                </select>
+                <input type="number" id="tplEdFontSize" class="tpl-ed-num" min="6" max="120" step="1" title="Font size (pt)" aria-label="Font size in points" placeholder="pt" />
+              </div>
+
+              <div class="tpl-ed-tool-group">
+                <label class="tpl-ed-color-lbl" title="Text Color">
+                  <span>A</span>
+                  <input type="color" id="tplEdTextColor" class="tpl-ed-color" value="#FFFFFF" aria-label="Text color" />
+                </label>
+                <label class="tpl-ed-color-lbl" title="Box Fill Color">
+                  <span>Bg</span>
+                  <input type="color" id="tplEdFillColor" class="tpl-ed-color" value="#FFC000" aria-label="Box background fill color" />
+                </label>
+                <button type="button" id="btnTplEdNoFill" class="tpl-ed-tool-btn" title="Transparent / No Box Fill" aria-label="Clear box fill">⊘</button>
+              </div>
+
+              <div class="tpl-ed-tool-group">
+                <button type="button" id="btnTplEdBold" class="tpl-ed-tool-btn" title="Bold" aria-pressed="false"><strong>B</strong></button>
+                <button type="button" id="btnTplEdItalic" class="tpl-ed-tool-btn" title="Italic" aria-pressed="false"><em>I</em></button>
+                <button type="button" id="btnTplEdUnderline" class="tpl-ed-tool-btn" title="Underline" aria-pressed="false"><u>U</u></button>
+              </div>
+
+              <div class="tpl-ed-tool-group">
+                <button type="button" id="btnTplEdAlignL" class="tpl-ed-tool-btn" title="Align Left" aria-pressed="false">⫷</button>
+                <button type="button" id="btnTplEdAlignC" class="tpl-ed-tool-btn" title="Align Center" aria-pressed="false">☰</button>
+                <button type="button" id="btnTplEdAlignR" class="tpl-ed-tool-btn" title="Align Right" aria-pressed="false">⫸</button>
+              </div>
+
+              <div class="tpl-ed-tool-group tpl-ed-geom-group">
+                <label class="tpl-ed-geom-lbl">X%<input type="number" id="tplEdLeftPct" class="tpl-ed-num-sm" min="0" max="95" step="1" aria-label="Box X percent" /></label>
+                <label class="tpl-ed-geom-lbl">Y%<input type="number" id="tplEdTopPct" class="tpl-ed-num-sm" min="0" max="95" step="1" aria-label="Box Y percent" /></label>
+                <label class="tpl-ed-geom-lbl">W%<input type="number" id="tplEdWidthPct" class="tpl-ed-num-sm" min="3" max="100" step="1" aria-label="Box Width percent" /></label>
+                <label class="tpl-ed-geom-lbl">H%<input type="number" id="tplEdHeightPct" class="tpl-ed-num-sm" min="3" max="100" step="1" aria-label="Box Height percent" /></label>
+              </div>
+
+              <button type="button" id="btnTplEdDeleteBox" class="mcq-mini-btn danger" title="Delete selected text box">🗑️ Delete</button>
+            </div>
+            <div class="tpl-ed-canvas-hint">Select &amp; drag any box to move, drag its corner handle to resize, or edit styling above</div>
+            <div class="tpl-ed-canvas-outer" id="tplEdCanvasOuter">
+              <div id="tplEdStage" class="mcq-slide-stage tpl-ed-stage"></div>
+            </div>
+          </div>
+
+          <aside class="tpl-ed-boxes-col" aria-label="Editable text boxes">
+            <div class="tpl-ed-col-bar">
+              <span class="mcq-library-title" id="tplEdBoxesHeader">Text Boxes</span>
+              <button type="button" id="btnTplEdAddBox" class="mcq-mini-btn" title="Add new text box on this slide">+ Text Box</button>
+            </div>
+            <div id="tplEdBoxesList" class="tpl-ed-boxes-list"></div>
+          </aside>
+        </div>
+
+        <div id="tplEdStatus" class="mcq-status-banner" style="display: none; margin: 0 18px 8px;"></div>
+
+        <div class="tpl-ed-footer">
+          <button type="button" id="btnTplEdCancel" class="btn btn-secondary btn-sm">Cancel</button>
+          <div class="mcq-item-actions">
+            <button type="button" id="btnTplEdDownload" class="btn btn-secondary btn-sm">📥 Download Edited .pptx</button>
+            <button type="button" id="btnTplEdSaveAsNew" class="btn btn-secondary btn-sm">💾 Save as New Template</button>
+            <button type="button" id="btnTplEdSaveUpdate" class="btn btn-emerald btn-sm">✓ Save &amp; Reuse Template</button>
+          </div>
+        </div>
+
+        <!-- Nested Picker: Replace Any Template Page with Saved or Uploaded Thumbnail -->
+        <div id="tplEdThumbPicker" class="tpl-ed-thumb-picker" style="display: none;">
+          <div class="tpl-ed-thumb-card-dialog" role="dialog" aria-modal="true" aria-labelledby="tplEdThumbPickerTitle">
+            <div class="tpl-ed-header">
+              <h4 id="tplEdThumbPickerTitle" style="margin:0; color:#f9fafb; font-size:0.95rem;">🖼️ Replace Page 1 with Thumbnail</h4>
+              <button type="button" id="btnTplEdThumbPickerClose" class="btn-modal-close" aria-label="Close thumbnail picker">&times;</button>
+            </div>
+            <div class="tpl-ed-thumb-picker-body">
+              <div class="tpl-ed-thumb-upload-box">
+                <label for="tplEdThumbUploadInput" style="font-size:0.84rem; font-weight:600; color:#f3f4f6;">Upload New Thumbnail Image (also saves for reuse)</label>
+                <input
+                  type="file"
+                  id="tplEdThumbUploadInput"
+                  accept="image/png,image/jpeg,image/webp,image/gif"
+                  class="mcq-file-input"
+                />
+              </div>
+              <div class="mcq-library-title" style="margin-top:4px;">Or Pick a Saved Thumbnail:</div>
+              <div id="tplEdThumbSavedList" class="tpl-ed-thumb-grid"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
     <!-- Footer -->
     <footer class="app-footer">
       <p>PDF Visual Studio &bull; Express &bull; Pure Node.js &bull; Port 3000</p>
     </footer>
   </div>
 
+  <script src="thumbnailLayout.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

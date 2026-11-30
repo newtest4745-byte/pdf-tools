@@ -20,6 +20,11 @@ const {
 } = require('docx');
 const { processPdf, searchKeywords, findPatternMatches, PATTERNS } = require('./services/pdfDetector');
 const { invertPdf, INVERSION_MODES } = require('./services/pdfInverter');
+const { createThumbnailStore } = require('./services/thumbnailStore');
+const { createMcqSlideGeneratorRouter } = require('./tools/mcqSlideGenerator');
+
+const thumbnailStore = createThumbnailStore(process.env.DATA_DIR || path.join(__dirname, 'data'));
+thumbnailStore.ensureDataFiles();
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -75,6 +80,17 @@ app.get('/views', (req, res) => {
   res.sendFile(path.join(__dirname, 'public', 'index.html'));
 });
 
+app.get('/thumbnail-generator', (req, res) => {
+  res.sendFile(path.join(__dirname, 'public', 'index.html'));
+});
+
+app.get('/mcq-slide-generator', (req, res) => {
+  res.sendFile(path.join(__dirname, 'public', 'index.html'));
+});
+
+// Tool routers
+app.use(createMcqSlideGeneratorRouter());
+
 // In-memory document store
 const processedDocuments = new Map();
 
@@ -87,6 +103,127 @@ app.get('/api/health', (req, res) => {
     uptime: Math.round(process.uptime()),
     timestamp: new Date().toISOString()
   });
+});
+
+/**
+ * List available teacher thumbnail templates from public/teachers
+ * Filename (without extension) is used as the teacher's name.
+ */
+app.get('/api/teachers', (req, res) => {
+  try {
+    const teachersDir = path.join(__dirname, 'public', 'teachers');
+    if (!fs.existsSync(teachersDir)) {
+      return res.json({ teachers: [] });
+    }
+
+    const allowedExts = new Set(['.png', '.jpg', '.jpeg', '.webp']);
+    const files = fs.readdirSync(teachersDir, { withFileTypes: true });
+    const teachers = files
+      .filter((entry) => entry.isFile() && allowedExts.has(path.extname(entry.name).toLowerCase()))
+      .map((entry) => {
+        const name = path.parse(entry.name).name;
+        const id = name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+        return {
+          id,
+          name,
+          filename: entry.name,
+          imageUrl: `/teachers/${encodeURIComponent(entry.name)}`
+        };
+      })
+      .sort((a, b) => a.name.localeCompare(b.name, undefined, { sensitivity: 'base' }));
+
+    res.json({ teachers });
+  } catch (err) {
+    console.error('Error listing teacher thumbnails:', err);
+    res.status(500).json({ error: 'Failed to load teacher thumbnails.' });
+  }
+});
+
+/**
+ * Class Schedule Endpoints (persisted in data/schedule.json)
+ */
+app.get('/api/schedule', (req, res) => {
+  try {
+    res.json(thumbnailStore.getSchedule());
+  } catch (err) {
+    console.error('Error reading schedule:', err);
+    res.status(500).json({ error: 'Failed to load class schedule.' });
+  }
+});
+
+app.post('/api/schedule', (req, res) => {
+  try {
+    const item = thumbnailStore.addScheduleItem(req.body || {});
+    res.status(201).json({ success: true, item, ...thumbnailStore.getSchedule() });
+  } catch (err) {
+    res.status(400).json({ error: err.message });
+  }
+});
+
+app.put('/api/schedule/:id', (req, res) => {
+  try {
+    const updated = thumbnailStore.updateScheduleItem(req.params.id, req.body || {});
+    if (!updated) {
+      return res.status(404).json({ error: 'Schedule item not found.' });
+    }
+    res.json({ success: true, item: updated, ...thumbnailStore.getSchedule() });
+  } catch (err) {
+    res.status(400).json({ error: err.message });
+  }
+});
+
+app.delete('/api/schedule/:id', (req, res) => {
+  try {
+    const removed = thumbnailStore.deleteScheduleItem(req.params.id);
+    if (!removed) {
+      return res.status(404).json({ error: 'Schedule item not found.' });
+    }
+    res.json({ success: true, ...thumbnailStore.getSchedule() });
+  } catch (err) {
+    res.status(500).json({ error: 'Failed to delete schedule item.' });
+  }
+});
+
+/**
+ * Per-Teacher Last Topic Record Endpoints (persisted in data/teacherTopics.json)
+ */
+app.get('/api/teacher-topics', (req, res) => {
+  try {
+    res.json(thumbnailStore.getTeacherTopics());
+  } catch (err) {
+    console.error('Error reading teacher topics:', err);
+    res.status(500).json({ error: 'Failed to load teacher topic records.' });
+  }
+});
+
+app.post('/api/teacher-topics', (req, res) => {
+  try {
+    const record = thumbnailStore.recordTeacherTopic(req.body || {});
+    res.json({ success: true, record, ...thumbnailStore.getTeacherTopics() });
+  } catch (err) {
+    res.status(400).json({ error: err.message });
+  }
+});
+
+/**
+ * Daily Thumbnail Creation Status Endpoints (persisted in data/dailyStatus.json)
+ */
+app.get('/api/daily-status', (req, res) => {
+  try {
+    res.json(thumbnailStore.getDailyStatus());
+  } catch (err) {
+    console.error('Error reading daily status:', err);
+    res.status(500).json({ error: 'Failed to load daily thumbnail status.' });
+  }
+});
+
+app.post('/api/daily-status', (req, res) => {
+  try {
+    const data = thumbnailStore.setDailyStatus(req.body || {});
+    res.json({ success: true, ...data });
+  } catch (err) {
+    res.status(400).json({ error: err.message });
+  }
 });
 
 /**

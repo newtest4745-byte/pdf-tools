@@ -1,0 +1,76 @@
+{
+  "teachers": {
+    "sheena-mam": {
+      "teacherId": "sheena-mam",
+      "teacherName": "Sheena mam",
+      "lastTopic": "FINAL REVISION",
+      "lastDate": "2026-11-30",
+      "lastClassId": "CLS_08",
+      "lastSubject": "English",
+      "updatedAt": "2026-11-30T05:15:06.657Z"
+    },
+    "anil-sir": {
+      "teacherId": "anil-sir",
+      "teacherName": "Anil Sir",
+      "lastTopic": "REVISION PART - 1",
+      "lastDate": "2026-11-30",
+      "lastClassId": "CLS_04",
+      "lastSubject": "English",
+      "updatedAt": "2026-11-30T05:02:48.658Z"
+    },
+    "surendra-sir": {
+      "teacherId": "surendra-sir",
+      "teacherName": "Surendra Sir",
+      "lastTopic": "MOCK TEST - 1",
+      "lastDate": "2026-11-30",
+      "lastClassId": "CLS_11",
+      "lastSubject": "GK/GS/SST",
+      "updatedAt": "2026-11-30T05:09:02.778Z"
+    },
+    "nikhil-sir": {
+      "teacherId": "nikhil-sir",
+      "teacherName": "Nikhil Sir",
+      "lastTopic": "RAPID REVISION PART - 1",
+      "lastDate": "2026-11-30",
+      "lastClassId": "CLS_09",
+      "lastSubject": "Science",
+      "updatedAt": "2026-11-30T05:12:46.504Z"
+    },
+    "kapil-sir": {
+      "teacherId": "kapil-sir",
+      "teacherName": "Kapil Sir",
+      "lastTopic": "REVISION AND PRACTICE PART - 17",
+      "lastDate": "2026-11-30",
+      "lastClassId": "CLS_12",
+      "lastSubject": "Maths",
+      "updatedAt": "2026-11-30T05:23:26.539Z"
+    },
+    "apurv-sir": {
+      "teacherId": "apurv-sir",
+      "teacherName": "APURV SIR",
+      "lastTopic": "MEAN MEDIAN MODE PART - 1",
+      "lastDate": "2026-11-30",
+      "lastClassId": "CLS_07",
+      "lastSubject": "Maths",
+      "updatedAt": "2026-11-30T05:35:50.181Z"
+    },
+    "rohit-sir": {
+      "teacherId": "rohit-sir",
+      "teacherName": "Rohit Sir",
+      "lastTopic": "ANALOGY PART - 1",
+      "lastDate": "2026-11-30",
+      "lastClassId": "CLS_13",
+      "lastSubject": "Reasoning",
+      "updatedAt": "2026-11-30T08:39:03.793Z"
+    },
+    "nitin-sir": {
+      "teacherId": "nitin-sir",
+      "teacherName": "Nitin Sir",
+      "lastTopic": "STRATEGY",
+      "lastDate": "2026-11-30",
+      "lastClassId": "CLS_03",
+      "lastSubject": "Maths",
+      "updatedAt": "2026-11-30T09:08:05.441Z"
+    }
+  }
+}
