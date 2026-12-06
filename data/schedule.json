@@ -20,47 +20,6 @@
       "display_time": "3:30 PM"
     },
     {
-      "id": "CLS_02",
-      "teacher": "Kapil Sir",
-      "subject": "Maths",
-      "batches": [
-        "RMS Class 6th",
-        "Maths + Reasoning 6th"
-      ],
-      "is_combined": true,
-      "days": [
-        "Monday",
-        "Tuesday",
-        "Wednesday",
-        "Thursday",
-        "Friday",
-        "Saturday"
-      ],
-      "start_time": "16:30",
-      "display_time": "4:30 PM"
-    },
-    {
-      "id": "CLS_03",
-      "teacher": "Nitin Sir",
-      "subject": "Maths",
-      "batches": [
-        "RIMC Yodha",
-        "RIMC Fateh",
-        "RIMC Arambh"
-      ],
-      "is_combined": true,
-      "days": [
-        "Monday",
-        "Tuesday",
-        "Wednesday",
-        "Thursday",
-        "Friday",
-        "Saturday"
-      ],
-      "start_time": "16:30",
-      "display_time": "4:30 PM"
-    },
-    {
       "id": "CLS_04",
       "teacher": "Anil Sir",
       "subject": "English",
@@ -132,26 +91,6 @@
       "display_time": "6:00 PM"
     },
     {
-      "id": "CLS_08",
-      "teacher": "Sheena Ma'am",
-      "subject": "English",
-      "batches": [
-        "RIMC Fateh",
-        "RIMC Yodha"
-      ],
-      "is_combined": true,
-      "days": [
-        "Monday",
-        "Tuesday",
-        "Wednesday",
-        "Thursday",
-        "Friday",
-        "Saturday"
-      ],
-      "start_time": "18:15",
-      "display_time": "6:15 PM"
-    },
-    {
       "id": "CLS_09",
       "teacher": "Nikhil Sir",
       "subject": "Science",
@@ -181,47 +120,6 @@
       ],
       "start_time": "19:00",
       "display_time": "7:00 PM"
-    },
-    {
-      "id": "CLS_11",
-      "teacher": "Surendra Sir",
-      "subject": "GK/GS/SST",
-      "batches": [
-        "RIMC Fateh",
-        "RIMC Yodha"
-      ],
-      "is_combined": true,
-      "days": [
-        "Monday",
-        "Tuesday",
-        "Wednesday",
-        "Thursday",
-        "Friday",
-        "Saturday"
-      ],
-      "start_time": "20:00",
-      "display_time": "8:00 PM"
-    },
-    {
-      "id": "CLS_12",
-      "teacher": "Kapil Sir",
-      "subject": "Maths",
-      "batches": [
-        "RIMC Yodha",
-        "RIMC Fateh",
-        "RIMC Arambh"
-      ],
-      "is_combined": true,
-      "days": [
-        "Monday",
-        "Tuesday",
-        "Wednesday",
-        "Thursday",
-        "Friday",
-        "Saturday"
-      ],
-      "start_time": "21:00",
-      "display_time": "9:00 PM"
     },
     {
       "id": "CLS_13",

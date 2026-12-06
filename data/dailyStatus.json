@@ -15,6 +15,23 @@
       "CLS_07": true,
       "CLS_13": true,
       "CLS_03": true
+    },
+    "2026-12-02": {
+      "CLS_06": true,
+      "CLS_11": true,
+      "CLS_01": true,
+      "CLS_09": true,
+      "CLS_04": true,
+      "CLS_07": true,
+      "CLS_13": true
+    },
+    "2026-12-03": {
+      "CLS_06": true,
+      "CLS_10": true,
+      "CLS_01": true,
+      "CLS_04": true,
+      "CLS_13": true,
+      "CLS_07": true
     }
   }
 }

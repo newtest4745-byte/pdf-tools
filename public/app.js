@@ -721,6 +721,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const mcqDocxQueueSummary = document.getElementById('mcqDocxQueueSummary');
     const mcqDocxQueueList = document.getElementById('mcqDocxQueueList');
     const btnClearDocxQueue = document.getElementById('btnClearDocxQueue');
+    const mcqStartQuestionInput = document.getElementById('mcqStartQuestionInput');
+    const chkMcqJustifyQuestion = document.getElementById('chkMcqJustifyQuestion');
 
     const mcqFontFamilySelect = document.getElementById('mcqFontFamilySelect');
     const mcqCustomFontWrap = document.getElementById('mcqCustomFontWrap');
@@ -974,7 +976,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if (!mcqDocxQueueBox || !mcqDocxQueueList) return;
       mcqDocxQueueBox.style.display = mcqDocxQueue.length > 0 ? 'flex' : 'none';
       if (mcqDocxQueueSummary) {
-        mcqDocxQueueSummary.textContent = `${mcqDocxQueue.length} Word file(s) queued — merged sequentially (1, 2, ...)`;
+        mcqDocxQueueSummary.textContent = `${mcqDocxQueue.length} question file(s) queued — merged sequentially (1, 2, ...)`;
       }
       mcqDocxQueueList.innerHTML = '';
       mcqDocxQueue.forEach((file, idx) => {
@@ -993,7 +995,8 @@ document.addEventListener('DOMContentLoaded', () => {
         nameEl.textContent = file.name;
         const subEl = document.createElement('span');
         subEl.className = 'mcq-item-sub';
-        subEl.textContent = `${Math.max(1, Math.round(file.size / 1024))} KB`;
+        const fileExt = file.name.toLowerCase().endsWith('.csv') ? 'CSV' : 'DOCX';
+        subEl.textContent = `${fileExt} · ${Math.max(1, Math.round(file.size / 1024))} KB`;
         meta.appendChild(nameEl);
         meta.appendChild(subEl);
 
@@ -2597,8 +2600,15 @@ document.addEventListener('DOMContentLoaded', () => {
         return null;
       }
       if (docxList.length === 0) {
-        showMcqStatus('Please select one or more Word question bank (.docx) files.', true);
+        showMcqStatus('Please select one or more Word (.docx) or CSV (.csv) question bank files.', true);
         mcqQuestionsInput?.focus();
+        return null;
+      }
+      const rawStartQ = (mcqStartQuestionInput?.value || '1').trim();
+      const startQuestionNumber = Number(rawStartQ || '1');
+      if (!Number.isInteger(startQuestionNumber) || startQuestionNumber < 1) {
+        showMcqStatus('Start Question Number must be a valid positive integer (1 or higher).', true);
+        mcqStartQuestionInput?.focus();
         return null;
       }
       const fd = new FormData();
@@ -2609,6 +2619,11 @@ document.addEventListener('DOMContentLoaded', () => {
       }
       docxList.forEach((df) => fd.append('questions', df));
       fd.append('startSlideNumber', String(startSlideNumber));
+      fd.append('startQuestionNumber', String(startQuestionNumber));
+      if (chkMcqJustifyQuestion?.checked) {
+        fd.append('justifyQuestion', 'true');
+        fd.append('questionAlign', 'justify');
+      }
 
       if (chkAutoAddMcqShapes?.checked) {
         fd.append('autoAddShapes', 'true');
@@ -3325,16 +3340,19 @@ document.addEventListener('DOMContentLoaded', () => {
             : 'Pick a saved template or upload a .pptx file on the left.';
       }
       if (mcqStepDescDocx) {
+        const startQVal = parseInt(mcqStartQuestionInput?.value || '1', 10);
+        const startQText = Number.isInteger(startQVal) && startQVal > 1 ? ` · starts at #${startQVal}` : '';
+        const justifyText = chkMcqJustifyQuestion?.checked ? ' · justified' : '';
         mcqStepDescDocx.textContent = hasDocx
-          ? `${docxCount} Word file(s) queued — ready to merge.`
-          : 'Upload one or multiple .docx tables to merge sequentially.';
+          ? `${docxCount} question file(s) queued${startQText}${justifyText} — ready to merge.`
+          : 'Upload one or multiple .docx or .csv files to merge sequentially.';
       }
       if (mcqSaasReadyPill) {
         mcqSaasReadyPill.textContent =
           hasTpl && hasDocx
             ? '✓ Ready to Generate'
             : hasTpl
-              ? 'Add .docx File(s)'
+              ? 'Add .docx / .csv File(s)'
               : 'Cambria Default';
       }
     };

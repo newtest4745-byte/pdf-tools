@@ -807,16 +807,16 @@
               </div>
 
               <div class="mcq-input-group">
-                <label for="mcqQuestionsInput">2. Word Question Banks (<code>.docx</code>)</label>
+                <label for="mcqQuestionsInput">2. Question Banks (<code>.docx</code> / <code>.csv</code>)</label>
                 <input
                   type="file"
                   id="mcqQuestionsInput"
-                  accept=".docx"
+                  accept=".docx,.csv,text/csv"
                   multiple
                   class="mcq-file-input"
                   aria-describedby="mcqQuestionsHint"
                 />
-                <span id="mcqQuestionsHint" class="mcq-hint">5–6 column table. Select multiple files to merge into one PPT.</span>
+                <span id="mcqQuestionsHint" class="mcq-hint">5–6 col Word table or CSV (<code>Question,Option1..4[,Option5]</code>). Select multiple files to merge.</span>
 
                 <div id="mcqDocxQueueBox" class="mcq-queue-box" style="display: none;">
                   <div class="mcq-library-header">
@@ -824,6 +824,29 @@
                     <button type="button" id="btnClearDocxQueue" class="mcq-mini-btn">Clear All</button>
                   </div>
                   <div id="mcqDocxQueueList" class="mcq-queue-list" role="list"></div>
+                </div>
+
+                <div class="mcq-q-options-row">
+                  <div class="mcq-field-col">
+                    <label for="mcqStartQuestionInput" class="mcq-sublabel">Start Numbering From</label>
+                    <input
+                      type="number"
+                      id="mcqStartQuestionInput"
+                      class="mcq-number-input"
+                      min="1"
+                      step="1"
+                      value="1"
+                      placeholder="1"
+                      title="Starting question number for the first slide (e.g., 1, 61, 101)"
+                    />
+                  </div>
+                  <div class="mcq-field-col mcq-justify-col">
+                    <span class="mcq-sublabel">Question Alignment</span>
+                    <label class="mcq-inline-check" for="chkMcqJustifyQuestion">
+                      <input type="checkbox" id="chkMcqJustifyQuestion" />
+                      <span>Justify Question Content</span>
+                    </label>
+                  </div>
                 </div>
               </div>
             </div>
@@ -1040,8 +1063,8 @@
               <div class="mcq-welcome-step" id="mcqStepBadgeDocx">
                 <span class="mcq-step-num">2</span>
                 <div>
-                  <strong>Add Word Question Banks</strong>
-                  <p id="mcqStepDescDocx">Upload one or multiple .docx tables to merge sequentially.</p>
+                  <strong>Add Question Banks (.docx / .csv)</strong>
+                  <p id="mcqStepDescDocx">Upload one or multiple .docx or .csv files to merge sequentially.</p>
                 </div>
               </div>
               <div class="mcq-welcome-step" id="mcqStepBadgeOpt">

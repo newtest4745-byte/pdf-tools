@@ -1129,6 +1129,44 @@ function applyFontOverrideToShapeInfo(slideDoc, shapeInfo, fontFamily, fontSizeO
 }
 
 /**
+ * Apply paragraph horizontal alignment (e.g. 'justify', 'left', 'center', 'right')
+ * onto shapeInfo's pPrTemplate, creating/normalizing an <a:pPr> element if needed.
+ */
+function applyQuestionAlignToShapeInfo(slideDoc, shapeInfo, questionAlign) {
+  if (!shapeInfo || !questionAlign) return;
+  const algnMap = {
+    left: 'l',
+    l: 'l',
+    center: 'ctr',
+    ctr: 'ctr',
+    right: 'r',
+    r: 'r',
+    justify: 'just',
+    just: 'just'
+  };
+  const algnCode = algnMap[String(questionAlign).trim().toLowerCase()];
+  if (!algnCode) return;
+
+  if (!shapeInfo.pPrTemplate || localName(shapeInfo.pPrTemplate) !== 'pPr') {
+    const pPr = slideDoc.createElementNS(NS_A, 'a:pPr');
+    if (shapeInfo.pPrTemplate) {
+      if (shapeInfo.pPrTemplate.attributes) {
+        for (let i = 0; i < shapeInfo.pPrTemplate.attributes.length; i++) {
+          const attr = shapeInfo.pPrTemplate.attributes[i];
+          pPr.setAttribute(attr.name, attr.value);
+        }
+      }
+      for (const ch of Array.from(shapeInfo.pPrTemplate.childNodes || [])) {
+        pPr.appendChild(ch.cloneNode(true));
+      }
+    }
+    shapeInfo.pPrTemplate = pPr;
+  }
+
+  shapeInfo.pPrTemplate.setAttribute('algn', algnCode);
+}
+
+/**
  * Create a clean full-bleed / aspect-fitted thumbnail slide XML (<p:sld showMasterSp="0">).
  */
 function buildThumbnailSlideXml(slideWidthPt, slideHeightPt, imageRelId, natWidthPx, natHeightPx, name) {
@@ -1277,6 +1315,14 @@ async function buildMcqPresentation(pptxBuffer, questions, startSlideNumber, opt
   const autoAddShapes = Boolean(options && options.autoAddShapes);
   const shapeConfig = (options && options.shapeConfig) || {};
   const fontOverride = (options && options.fontOverride) || {};
+  const rawStartQ = options && options.startQuestionNumber;
+  const startQuestionNumber =
+    rawStartQ !== undefined && rawStartQ !== null && String(rawStartQ).trim() !== ''
+      ? Number(rawStartQ)
+      : 1;
+  const rawQuestionAlign = String((options && options.questionAlign) || '').trim().toLowerCase();
+  const questionAlign =
+    rawQuestionAlign || (options && options.justifyQuestion ? 'justify' : '');
   const thumbnailPlacements = Array.isArray(options && options.thumbnailPlacements)
     ? options.thumbnailPlacements
     : [];
@@ -1285,6 +1331,9 @@ async function buildMcqPresentation(pptxBuffer, questions, startSlideNumber, opt
   }
   if (!Number.isInteger(startSlideNumber) || startSlideNumber < 1) {
     throw new Error('startSlideNumber must be a positive integer (>= 1).');
+  }
+  if (!Number.isInteger(startQuestionNumber) || startQuestionNumber < 1) {
+    throw new Error('startQuestionNumber must be a positive integer (>= 1).');
   }
   if (!Array.isArray(questions) || questions.length === 0) {
     throw new Error('No questions provided to generate slides.');
@@ -1433,7 +1482,7 @@ async function buildMcqPresentation(pptxBuffer, questions, startSlideNumber, opt
 
   for (let qIdx = 0; qIdx < questions.length; qIdx++) {
     const qData = questions[qIdx];
-    const qNum = qIdx + 1;
+    const qNum = startQuestionNumber + qIdx;
 
     const slideDoc = parser.parseFromString(templateSlideXml, 'text/xml');
     const rootEl = slideDoc.documentElement;
@@ -1465,6 +1514,9 @@ async function buildMcqPresentation(pptxBuffer, questions, startSlideNumber, opt
       if (opt5Info) {
         applyFontOverrideToShapeInfo(slideDoc, opt5Info, fontOverride.fontFamily, fontOverride.optFontPt);
       }
+    }
+    if (questionAlign) {
+      applyQuestionAlignToShapeInfo(slideDoc, qInfo, questionAlign);
     }
 
     // Prepare question & option paragraphs with numbering / prefixes
@@ -1868,7 +1920,7 @@ async function buildMcqPresentation(pptxBuffer, questions, startSlideNumber, opt
       const previewObj = {
         kind: 'question',
         questionNumber: qNum,
-        slidePosition: startSlideNumber + qNum,
+        slidePosition: startSlideNumber + qIdx + 1,
         slideWidthPt,
         slideHeightPt,
         questionBox: qBoxPreview,

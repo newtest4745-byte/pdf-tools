@@ -8,6 +8,7 @@ const JSZip = require('jszip');
 const { DOMParser } = require('@xmldom/xmldom');
 
 const { parseDocxQuestionBank } = require('../tools/mcqSlideGenerator/docxParser');
+const { parseCsvQuestionBank } = require('../tools/mcqSlideGenerator/csvParser');
 const { buildMcqPresentation, EMU_PER_PT } = require('../tools/mcqSlideGenerator/pptxBuilder');
 const { createMcqSlideGeneratorRouter } = require('../tools/mcqSlideGenerator/route');
 
@@ -1079,6 +1080,155 @@ async function runSavedLibraryAndMultiFeatureTests() {
     const postEditPrevJson = await postEditPrevRes.json();
     assert.strictEqual(postEditPrevJson.totalSlides, 4 + qPerDocx);
     console.log('✓ Test 17 passed: Template Editor adds/removes pages, edits text boxes & saves reusable template');
+
+    // Test 19: Custom startQuestionNumber + justifyQuestion alignment
+    const customQFd = new FormData();
+    customQFd.append('savedTemplateId', savedTplId);
+    customQFd.append(
+      'questions',
+      new Blob([docxBuf], {
+        type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'
+      }),
+      'custom-start.docx'
+    );
+    customQFd.append('startSlideNumber', '2');
+    customQFd.append('startQuestionNumber', '61');
+    customQFd.append('justifyQuestion', 'true');
+
+    const customQPrevRes = await fetch(`${baseUrl}/api/tools/preview-mcq-slides`, {
+      method: 'POST',
+      body: customQFd
+    });
+    assert.strictEqual(customQPrevRes.status, 200);
+    const customQPrevJson = await customQPrevRes.json();
+    assert.strictEqual(customQPrevJson.startQuestionNumber, 61);
+    assert.strictEqual(customQPrevJson.questionAlign, 'justify');
+    const customQSlides = customQPrevJson.slides.filter((s) => s.kind === 'question');
+    assert.strictEqual(customQSlides.length, qPerDocx);
+    assert.deepStrictEqual(
+      customQSlides.map((s) => s.questionNumber),
+      Array.from({ length: qPerDocx }, (_, i) => 61 + i)
+    );
+    assert.strictEqual(customQSlides[0].slidePosition, 3);
+    assert.strictEqual(customQSlides[0].questionBox.style.align, 'justify');
+    assert(
+      customQSlides[0].questionBox.paragraphs[0].runs[0].text.startsWith('61. '),
+      'First generated question should start with "61. "'
+    );
+
+    const customDlRes = await fetch(`${baseUrl}/api/tools/download-mcq-slides/${customQPrevJson.previewId}`);
+    assert.strictEqual(customDlRes.status, 200);
+    const customDlZip = await JSZip.loadAsync(Buffer.from(await customDlRes.arrayBuffer()));
+    let found61Prefix = false;
+    let foundJustifyXml = false;
+    const customSlideFiles = Object.keys(customDlZip.files).filter((n) => /^ppt\/slides\/slide\d+\.xml$/.test(n));
+    for (const sf of customSlideFiles) {
+      const xml = await customDlZip.file(sf).async('string');
+      if (xml.includes('61. ') && xml.includes('MCQ_Question')) found61Prefix = true;
+      if (xml.includes('algn="just"') && xml.includes('MCQ_Question')) foundJustifyXml = true;
+    }
+    assert(found61Prefix, 'Generated PPTX slide XML must contain "61. " numbering');
+    assert(foundJustifyXml, 'Generated PPTX slide XML must set algn="just" on MCQ_Question');
+
+    // Invalid startQuestionNumber -> 400
+    const badStartQFd = new FormData();
+    badStartQFd.append('savedTemplateId', savedTplId);
+    badStartQFd.append(
+      'questions',
+      new Blob([docxBuf], {
+        type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'
+      }),
+      'bad-start.docx'
+    );
+    badStartQFd.append('startSlideNumber', '2');
+    badStartQFd.append('startQuestionNumber', '0');
+    const badStartQRes = await fetch(`${baseUrl}/api/tools/preview-mcq-slides`, {
+      method: 'POST',
+      body: badStartQFd
+    });
+    assert.strictEqual(badStartQRes.status, 400);
+    console.log('✓ Test 19 passed: Custom startQuestionNumber & justifyQuestion apply to PPTX XML and preview');
+
+    // Test 20: CSV upload (4-option quoted CSV + 5-option CSV on both 4-opt & 5-opt templates)
+    const sample4OptCsv = [
+      '\uFEFFQuestion,Option1,Option2,Option3,Option4',
+      '"In each of the following questions, select the one which is different from other three alternatives.",ABZY,BCYX,CDVW,DEVU',
+      '"In the following questions, find the odd sequence of number pair from the given alternatives.","1, 2, 4, 8","2, 6, 10, 14","3, 9, 15, 21","7, 21, 35, 49"'
+    ].join('\r\n');
+    const parsed4Csv = parseCsvQuestionBank(Buffer.from(sample4OptCsv, 'utf8'));
+    assert.strictEqual(parsed4Csv.questions.length, 2);
+    assert.strictEqual(parsed4Csv.questions[1].options.length, 4);
+    assert.strictEqual(parsed4Csv.questions[1].options[0].paragraphs[0].runs[0].text, '1, 2, 4, 8');
+
+    const sample5OptCsv = [
+      'Question,Option1,Option2,Option3,Option4,Option5',
+      '"Select the fifth-option question from banking exam.",Alpha,Beta,Gamma,Delta,None of these',
+      '"Mixed row with only four options here.",10,20,30,40,'
+    ].join('\n');
+    const parsed5Csv = parseCsvQuestionBank(Buffer.from(sample5OptCsv, 'utf8'));
+    assert.strictEqual(parsed5Csv.questions.length, 2);
+    assert.strictEqual(parsed5Csv.questions[0].options.length, 5);
+    assert.strictEqual(parsed5Csv.questions[0].options[4].paragraphs[0].runs[0].text, 'None of these');
+    assert.strictEqual(parsed5Csv.questions[1].options.length, 4);
+
+    // Upload CSV to live preview endpoint against 5-option template (and 4-option template fallback)
+    const pptx5OptBuf = await createSamplePptx({ includeOption5: true });
+    const csvFd = new FormData();
+    csvFd.append(
+      'template',
+      new Blob([pptx5OptBuf], {
+        type: 'application/vnd.openxmlformats-officedocument.presentationml.presentation'
+      }),
+      'five-opt-tpl.pptx'
+    );
+    csvFd.append('questions', new Blob([sample4OptCsv], { type: 'text/csv' }), 'four-opt.csv');
+    csvFd.append('questions', new Blob([sample5OptCsv], { type: 'text/csv' }), 'five-opt.csv');
+    csvFd.append('startSlideNumber', '2');
+
+    const csvPrevRes = await fetch(`${baseUrl}/api/tools/preview-mcq-slides`, {
+      method: 'POST',
+      body: csvFd
+    });
+    assert.strictEqual(csvPrevRes.status, 200);
+    const csvPrevJson = await csvPrevRes.json();
+    const csvQSlides = csvPrevJson.slides.filter((s) => s.kind === 'question');
+    assert.strictEqual(csvQSlides.length, 4);
+    // Question 2 from 4-opt CSV keeps quoted commas intact
+    assert.strictEqual(csvQSlides[1].options[0].paragraphs[0].runs[0].text, 'A) 1, 2, 4, 8');
+    // Question 3 from 5-opt CSV populates MCQ_Option5 on 5-option template
+    assert.strictEqual(csvQSlides[2].options.length, 5);
+    assert.strictEqual(csvQSlides[2].options[4].name, 'MCQ_Option5');
+    assert.strictEqual(csvQSlides[2].options[4].paragraphs[0].runs[0].text, 'E) None of these');
+    // Question 4 (mixed 4-option row) collapses Option5 cleanly
+    assert.strictEqual(csvQSlides[3].options.length, 4);
+
+    // Also test 5-option CSV on 4-option template (savedTplId has no MCQ_Option5 -> appends E) into MCQ_Option4)
+    const csv4TplFd = new FormData();
+    csv4TplFd.append('savedTemplateId', savedTplId);
+    csv4TplFd.append('questions', new Blob([sample5OptCsv], { type: 'text/csv' }), 'five-opt.csv');
+    csv4TplFd.append('startSlideNumber', '2');
+    const csv4TplRes = await fetch(`${baseUrl}/api/tools/preview-mcq-slides`, {
+      method: 'POST',
+      body: csv4TplFd
+    });
+    assert.strictEqual(csv4TplRes.status, 200);
+    const csv4TplJson = await csv4TplRes.json();
+    const csv4TplQSlides = csv4TplJson.slides.filter((s) => s.kind === 'question');
+    assert.strictEqual(csv4TplQSlides[0].options.length, 4);
+    assert.strictEqual(csv4TplQSlides[0].options[3].paragraphs.length, 2);
+    assert.strictEqual(csv4TplQSlides[0].options[3].paragraphs[1].runs[0].text, 'E) None of these');
+
+    // Bad CSV (< 5 columns) -> 400
+    const badCsvFd = new FormData();
+    badCsvFd.append('savedTemplateId', savedTplId);
+    badCsvFd.append('questions', new Blob(['Col1,Col2\nFoo,Bar\n'], { type: 'text/csv' }), 'bad.csv');
+    badCsvFd.append('startSlideNumber', '2');
+    const badCsvRes = await fetch(`${baseUrl}/api/tools/preview-mcq-slides`, {
+      method: 'POST',
+      body: badCsvFd
+    });
+    assert.strictEqual(badCsvRes.status, 400);
+    console.log('✓ Test 20 passed: CSV question banks (4-option, 5-option, quoted commas, validation) work cleanly');
 
     // Delete CRUD cleanup checks
     const delThumbRes = await fetch(`${baseUrl}/api/tools/mcq-thumbnails/${t1.id}`, { method: 'DELETE' });

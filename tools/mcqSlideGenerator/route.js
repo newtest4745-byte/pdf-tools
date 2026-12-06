@@ -4,6 +4,7 @@ const path = require('path');
 const fs = require('fs');
 const os = require('os');
 const { parseDocxQuestionBank, getImageDimensions, MIME_BY_EXT } = require('./docxParser');
+const { parseCsvQuestionBank } = require('./csvParser');
 const { buildMcqPresentation, inspectPptxTemplate, addMcqShapesToTemplate } = require('./pptxBuilder');
 const { inspectEditableTemplate, applyTemplateEdits } = require('./templateEditor');
 const { createMcqLibraryStore } = require('./libraryStore');
@@ -40,19 +41,28 @@ const storage = multer.diskStorage({
   }
 });
 
+const MAX_UPLOAD_BYTES = 250 * 1024 * 1024; // 250 MB per uploaded file
+
 const upload = multer({
   storage,
-  limits: { fileSize: 50 * 1024 * 1024, files: 50 },
+  limits: { fileSize: MAX_UPLOAD_BYTES, fieldSize: 50 * 1024 * 1024, files: 50 },
   fileFilter: (req, file, cb) => {
     const ext = path.extname(file.originalname || '').toLowerCase();
     const allowedMimes = new Set([
       'application/vnd.openxmlformats-officedocument.presentationml.presentation',
       'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+      'text/csv',
+      'application/csv',
+      'application/x-csv',
+      'text/x-csv',
+      'application/vnd.ms-excel',
+      'text/plain',
       'application/octet-stream'
     ]);
     if (
       ext === '.pptx' ||
       ext === '.docx' ||
+      ext === '.csv' ||
       ALLOWED_IMAGE_EXTS.has(ext) ||
       ALLOWED_IMAGE_MIMES.has(file.mimetype) ||
       allowedMimes.has(file.mimetype)
@@ -61,7 +71,7 @@ const upload = multer({
     } else {
       cb(
         new Error(
-          'Only .pptx templates, .docx question banks, and image thumbnails (.png, .jpg, .webp, .gif) are supported.'
+          'Only .pptx templates, .docx / .csv question banks, and image thumbnails (.png, .jpg, .webp, .gif) are supported.'
         )
       );
     }
@@ -98,8 +108,9 @@ function resolveUploadedFiles(files) {
     if (f === pptxFile) return false;
     const ext = path.extname(f.originalname || '').toLowerCase();
     return (
-      ['questions', 'docx', 'questionBank', 'questionsDocx', 'questionFiles'].includes(f.fieldname) ||
-      ext === '.docx'
+      ['questions', 'docx', 'csv', 'questionBank', 'questionsDocx', 'questionFiles'].includes(f.fieldname) ||
+      ext === '.docx' ||
+      ext === '.csv'
     );
   });
 
@@ -337,14 +348,15 @@ function createMcqSlideGeneratorRouter() {
 
         if (!docxFiles || docxFiles.length === 0) {
           return res.status(400).json({
-            error: 'Please upload at least one Word question bank file (.docx).'
+            error: 'Please upload at least one Word (.docx) or CSV (.csv) question bank file.'
           });
         }
 
         for (const df of docxFiles) {
-          if (path.extname(df.originalname || '').toLowerCase() !== '.docx') {
+          const qExt = path.extname(df.originalname || '').toLowerCase();
+          if (qExt !== '.docx' && qExt !== '.csv') {
             return res.status(400).json({
-              error: `Question bank file "${df.originalname}" must have a .docx extension.`
+              error: `Question bank file "${df.originalname}" must have a .docx or .csv extension.`
             });
           }
         }
@@ -357,6 +369,30 @@ function createMcqSlideGeneratorRouter() {
           });
         }
 
+        const rawStartQuestion = req.body.startQuestionNumber ?? req.query.startQuestionNumber;
+        let startQuestionNumber = 1;
+        if (
+          rawStartQuestion !== undefined &&
+          rawStartQuestion !== null &&
+          String(rawStartQuestion).trim() !== ''
+        ) {
+          startQuestionNumber = Number(rawStartQuestion);
+          if (!Number.isInteger(startQuestionNumber) || startQuestionNumber < 1) {
+            return res.status(400).json({
+              error: 'startQuestionNumber must be a valid 1-based positive integer.'
+            });
+          }
+        }
+
+        const justifyQuestion =
+          req.body.justifyQuestion === 'true' || req.body.justifyQuestion === true;
+        const rawQuestionAlign = String(
+          req.body.questionAlign || req.query.questionAlign || ''
+        )
+          .trim()
+          .toLowerCase();
+        const questionAlign = rawQuestionAlign || (justifyQuestion ? 'justify' : '');
+
         const autoAddShapes = req.body.autoAddShapes === 'true' || req.body.autoAddShapes === true;
         const shapeConfig = parseJsonField(req.body.shapeConfig, {});
         const fontOverride = parseJsonField(req.body.fontOverride, {});
@@ -364,8 +400,10 @@ function createMcqSlideGeneratorRouter() {
 
         const allQuestions = [];
         for (const df of docxFiles) {
-          const docxBuffer = fs.readFileSync(df.path);
-          const parsed = await parseDocxQuestionBank(docxBuffer);
+          const qExt = path.extname(df.originalname || '').toLowerCase();
+          const fileBuffer = fs.readFileSync(df.path);
+          const parsed =
+            qExt === '.csv' ? parseCsvQuestionBank(fileBuffer) : await parseDocxQuestionBank(fileBuffer);
           for (const q of parsed.questions) {
             allQuestions.push(q);
           }
@@ -395,7 +433,9 @@ function createMcqSlideGeneratorRouter() {
           autoAddShapes,
           shapeConfig,
           fontOverride,
-          thumbnailPlacements: resolvedThumbnailPlacements
+          thumbnailPlacements: resolvedThumbnailPlacements,
+          startQuestionNumber,
+          questionAlign
         });
 
         const baseName =
@@ -455,6 +495,8 @@ function createMcqSlideGeneratorRouter() {
             previewId,
             filename: outputFilename,
             startSlideNumber,
+            startQuestionNumber,
+            questionAlign: questionAlign || 'template',
             slidesGenerated: built.slidesGenerated,
             totalSlides: built.totalSlides,
             slideWidthPt: built.slideWidthPt,
@@ -486,7 +528,7 @@ function createMcqSlideGeneratorRouter() {
       } catch (err) {
         const status =
           err.statusCode ||
-          (/missing required named shape|exceeds the total slide count|No 5-column|No valid question|No tables found|Invalid \.(pptx|docx)|startSlideNumber|not found|Thumbnail/i.test(
+          (/missing required named shape|exceeds the total slide count|No 5-column|No valid question|No tables found|Invalid \.(pptx|docx)|Uploaded \.(docx|csv)|CSV must contain|startSlideNumber|startQuestionNumber|not found|Thumbnail/i.test(
             err.message
           )
             ? 400

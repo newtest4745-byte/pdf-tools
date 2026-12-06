@@ -153,20 +153,21 @@ body {
    ============================================================ */
 
 .home-section {
-  max-width: 1060px;
+  max-width: 980px;
   margin: 0 auto;
-  padding: 20px 24px 16px;
+  padding: 28px 24px 20px;
   animation: fadeIn 0.35s ease;
   display: flex;
   flex-direction: column;
-  height: calc(100vh - 64px); /* fill viewport: navbar ~54px + main padding 10px */
+  justify-content: center;
+  min-height: calc(100vh - 90px);
   box-sizing: border-box;
 }
 
 /* ---- Hero ---- */
 .home-hero {
   text-align: center;
-  margin-bottom: 16px;
+  margin-bottom: 24px;
   flex-shrink: 0;
 }
 
@@ -199,18 +200,16 @@ body {
   line-height: 1.5;
 }
 
-/* ---- Cards grid: 2×2, fills remaining height ---- */
+/* ---- Cards grid: compact 2×2 ---- */
 .features-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  grid-template-rows: 1fr 1fr;
+  grid-template-rows: auto auto;
   gap: 14px;
-  flex: 1;
-  min-height: 0;
 }
 
 @media (max-width: 720px) {
-  .home-section { height: auto; }
+  .home-section { min-height: auto; padding-top: 16px; }
   .features-grid { grid-template-columns: 1fr; grid-template-rows: auto; }
   .home-hero h2 { font-size: 1.4rem; }
 }
@@ -5734,6 +5733,48 @@ body.mcq-studio-active .mcq-saas-shell {
 
 .mcq-saas-sidebar .mcq-number-input {
   width: 100%;
+}
+
+.mcq-saas-sidebar .mcq-q-options-row {
+  display: grid;
+  grid-template-columns: 130px 1fr;
+  gap: 10px;
+  align-items: end;
+  margin-top: 2px;
+}
+
+.mcq-saas-sidebar .mcq-justify-col {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.mcq-saas-sidebar .mcq-inline-check {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 34px;
+  padding: 0 10px;
+  background: #0f1624;
+  border: 1px solid #1e293b;
+  border-radius: 6px;
+  font-size: 0.78rem !important;
+  font-weight: 500 !important;
+  color: #e2e8f0 !important;
+  cursor: pointer;
+  user-select: none;
+}
+
+.mcq-saas-sidebar .mcq-inline-check:hover {
+  border-color: #334155;
+}
+
+.mcq-saas-sidebar .mcq-inline-check input[type="checkbox"] {
+  accent-color: #10b981;
+  width: 14px;
+  height: 14px;
+  cursor: pointer;
+  margin: 0;
 }
 
 .mcq-saas-sticky-actions {
